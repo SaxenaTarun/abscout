@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.cache/
+.pytest_cache/
+.venv/
+.env
+.env.*
+*.pem
+venv/
+env/
+.DS_Store
+Thumbs.db
+*.zip
+.idea/
+.vscode/

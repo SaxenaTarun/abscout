@@ -1,0 +1,591 @@
+{
+  "_about": "Curated public sources. Every source was opened and read by the curator on accessed_on; access_level records how much of it was actually read. Quotes marked verbatim=false come from a summary of the page, not the page text, and are shown with that warning. No paywalled or login-only material is included.",
+  "curation": {
+    "curated_on": "2026-11-23",
+    "curator": "abtriage build (AI-assisted web reads, human review pending)",
+    "review_status": "unreviewed"
+  },
+  "sources": [
+    {
+      "id": "S-AGI-M3515-PAGE",
+      "title": "Cytokeratin Antibody (Concentrate) | Agilent",
+      "url": "https://www.agilent.com/en/product/immunohistochemistry/antibodies-controls/primary-antibodies/cytokeratin-(concentrate)-76562",
+      "publisher": "Agilent Technologies (supplier)",
+      "kind": "supplier_product_page",
+      "access_level": "public_metadata",
+      "accessed_on": "2026-11-23",
+      "license_note": "Public supplier web page; quoted briefly for identification.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "identity",
+          "text": "Clone AE1/AE3, mouse monoclonal anti-human, IgG1 kappa, code M3515.",
+          "quote": null,
+          "verbatim": true
+        },
+        {
+          "id": "C2",
+          "about": "application",
+          "text": "Spec table lists application 'Formalin HIER/(Enzyme)'; page does not state RUO or IVD.",
+          "quote": "Optimized for immunohistochemistry (IHC) with validated protocols.",
+          "verbatim": true
+        },
+        {
+          "id": "C3",
+          "about": "availability",
+          "text": "Page states the product is not available for purchase by the general public.",
+          "quote": "This product is not available for purchase by the general public.",
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "S-AGI-M3515-IFU",
+      "title": "Monoclonal Mouse Anti-Human Cytokeratin Clones AE1/AE3, Code M3515 (package insert 303322EFG_06, rev. 2020.07)",
+      "url": "https://labproto.wiki.uib.no/images/7/76/M3515.pdf",
+      "publisher": "Dako/Agilent package insert, hosted publicly by a university lab wiki (third-party mirror)",
+      "kind": "supplier_datasheet",
+      "access_level": "full_text_accessed",
+      "accessed_on": "2026-11-23",
+      "license_note": "Manufacturer document on a third-party mirror; mirror may not be the current revision. Confirm against the supplier's own document library.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "application",
+          "text": "States the cocktail identifies epitopes on most epithelial cytokeratins in FFPE tissue.",
+          "quote": "identifies two epitopes present on a majority of epithelial cytokeratins in formalin-fixed, paraffin-embedded tissue",
+          "verbatim": true
+        },
+        {
+          "id": "C2",
+          "about": "marker",
+          "text": "AE1 covers acidic (type I) keratins Moll 10, 13, 14, 15, 16, 19; AE3 covers basic (type II) keratins Moll 1-8.",
+          "quote": null,
+          "verbatim": true
+        },
+        {
+          "id": "C3",
+          "about": "regulatory",
+          "text": "Labelled for in vitro diagnostic use.",
+          "quote": "For in vitro diagnostic use.",
+          "verbatim": true
+        },
+        {
+          "id": "C4",
+          "about": "limitation",
+          "text": "Insert lists product-specific limitations, including reactivity with some non-epithelial cells (e.g. reticulum cells, some smooth muscle, rare melanomas/leiomyosarcomas).",
+          "quote": null,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "S-SCICRUNCH-AB_2132885",
+      "title": "Resource Summary Report RRID:AB_2132885",
+      "url": "https://scicrunch.org/scicrunch/data/record/nif-0000-07730-1/AB_2132885/resolver/pdf&i=rrid:ab_2132885-12744",
+      "publisher": "SciCrunch / Antibody Registry",
+      "kind": "registry_record",
+      "access_level": "public_metadata",
+      "accessed_on": "2026-11-23",
+      "license_note": "Public registry record.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "identity",
+          "text": "RRID:AB_2132885 maps to Agilent Cat# M3515 (alt. M351529-2), clone AE1/AE3, original manufacturer Dako.",
+          "quote": null,
+          "verbatim": true
+        },
+        {
+          "id": "C2",
+          "about": "independent_validation",
+          "text": "Record notes independent IHC validation by NYU Langone and 41 literature mentions; the validation itself was not read.",
+          "quote": null,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "S-GUDID-M3515",
+      "title": "AccessGUDID device record DI 05700571102107 (Mono Mo A-Hu Cytokeratin Cls AE1/AE3)",
+      "url": "https://accessgudid.nlm.nih.gov/devices/05700571102107",
+      "publisher": "U.S. NLM / FDA AccessGUDID",
+      "kind": "registry_record",
+      "access_level": "public_metadata",
+      "accessed_on": "2026-11-23",
+      "license_note": "U.S. government public record.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "identity",
+          "text": "Model M3515, Agilent Technologies; GMDN 'Cytokeratin IVD, antibody'; FDA product code NJT.",
+          "quote": null,
+          "verbatim": true
+        },
+        {
+          "id": "C2",
+          "about": "regulatory",
+          "text": "Registered as an IVD device (immunohistochemistry reagent).",
+          "quote": null,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "S-NORDIQC-CKPAN-R71",
+      "title": "NordiQC assessment, CK-PAN, run 71 (2024)",
+      "url": "https://nordiqc.org/downloads/assessments/188_85.pdf",
+      "publisher": "NordiQC (external quality assessment scheme)",
+      "kind": "eqa_report",
+      "access_level": "full_text_accessed",
+      "accessed_on": "2026-11-23",
+      "license_note": "Publicly downloadable EQA report. Reports platform/protocol performance across labs, not product certification.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "independent_validation",
+          "text": "412 labs; overall 70% sufficient. Dako/Agilent AE1/AE3 concentrate: 63 protocols, 76% sufficient, 59% optimal.",
+          "quote": null,
+          "verbatim": true,
+          "reagents": [
+            "R-AGI-M3515"
+          ],
+          "metric": 0.76
+        },
+        {
+          "id": "C2",
+          "about": "independent_validation",
+          "text": "Dako/Agilent AE1/AE3 RTU GA053 (Omnis, vendor settings): 47 protocols, 96% sufficient, 85% optimal.",
+          "quote": null,
+          "verbatim": true,
+          "reagents": [
+            "R-AGI-GA053"
+          ],
+          "metric": 0.96
+        },
+        {
+          "id": "C3",
+          "about": "independent_validation",
+          "text": "Clone BS5 (Nordic Biosite, concentrate): 17 protocols, 100% sufficient, 76% optimal; highest pass rate over last three runs.",
+          "quote": "The mAb clone BS5 is recommendable on all main fully automated platforms.",
+          "verbatim": true,
+          "reagents": [
+            "R-NB-BS5"
+          ],
+          "metric": 1.0
+        },
+        {
+          "id": "C4",
+          "about": "against",
+          "text": "Leica Biosystems AE1/AE3 concentrate and RTUs gave inferior performance (concentrate 11% sufficient).",
+          "quote": "The mAb clone cocktail AE1/AE3 from Leica Biosystems both as concentrate and RTUs gave an inferior performance.",
+          "verbatim": true,
+          "reagents": [
+            "R-LEI-AE1AE3"
+          ],
+          "metric": 0.11
+        },
+        {
+          "id": "C5",
+          "about": "against",
+          "text": "Clone MNF116 not recommended due to inferior performance.",
+          "quote": "The mAb clones MNF116 cannot be recommended due to inferior performance.",
+          "verbatim": true,
+          "reagents": [
+            "R-AGI-MNF116"
+          ],
+          "metric": null
+        },
+        {
+          "id": "C6",
+          "about": "limitation",
+          "text": "Performance depends strongly on supplier, platform and clone-specific epitope retrieval.",
+          "quote": "The choice of epitope retrieval must be tailored to the clone/cocktail for optimal performance.",
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "S-NORDIQC-CKPAN-R54",
+      "title": "NordiQC assessment, CK-PAN, run 54 (2018)",
+      "url": "https://nordiqc.org/downloads/assessments/105_85.pdf",
+      "publisher": "NordiQC (external quality assessment scheme)",
+      "kind": "eqa_report",
+      "access_level": "full_text_accessed",
+      "accessed_on": "2026-11-23",
+      "license_note": "Publicly downloadable EQA report.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "independent_validation",
+          "text": "AE1/AE3 concentrate (all vendors pooled): 58% sufficient; optimal results only on Dako and Ventana platforms.",
+          "quote": null,
+          "verbatim": true,
+          "reagents": [
+            "R-AGI-M3515"
+          ],
+          "metric": 0.58
+        },
+        {
+          "id": "C2",
+          "about": "independent_validation",
+          "text": "AE1/AE3 RTU GA053 (Dako Omnis): 33 protocols, 97% sufficient.",
+          "quote": null,
+          "verbatim": true,
+          "reagents": [
+            "R-AGI-GA053"
+          ],
+          "metric": 0.97
+        },
+        {
+          "id": "C3",
+          "about": "independent_validation",
+          "text": "BS5 (Nordic Biosite): all 5 protocols optimal; described as robust and promising.",
+          "quote": null,
+          "verbatim": true,
+          "reagents": [
+            "R-NB-BS5"
+          ],
+          "metric": 1.0
+        },
+        {
+          "id": "C4",
+          "about": "against",
+          "text": "MNF116: 11 protocols, 9% sufficient; should not be used.",
+          "quote": "The mAb clone MNF116 should not be used due to poor performance.",
+          "verbatim": true,
+          "reagents": [
+            "R-AGI-MNF116"
+          ],
+          "metric": 0.09
+        }
+      ]
+    },
+    {
+      "id": "S-AGI-M0804-PAGE",
+      "title": "Epithelial Antigen Antibody (Concentrate) | Agilent",
+      "url": "https://www.agilent.com/en/product/immunohistochemistry/antibodies-controls/primary-antibodies/epithelial-antigen-(concentrate)-76534",
+      "publisher": "Agilent Technologies (supplier)",
+      "kind": "supplier_product_page",
+      "access_level": "public_metadata",
+      "accessed_on": "2026-11-23",
+      "license_note": "Public supplier web page.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "identity",
+          "text": "Clone Ber-EP4, mouse monoclonal anti-human, IgG1 kappa, code M0804.",
+          "quote": null,
+          "verbatim": true
+        },
+        {
+          "id": "C2",
+          "about": "application",
+          "text": "Spec table lists application 'Frozen, Formalin, HIER'.",
+          "quote": null,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "S-AGI-M0804-IFU",
+      "title": "Monoclonal Mouse Anti-Human Epithelial Antigen, Clone Ber-EP4, Code M0804 (package insert SSM0804CEEFG_02, rev. 2020.11)",
+      "url": "https://www.agilent.com/cs/library/packageinsert/public/SSM0804CEEFG_02.pdf",
+      "publisher": "Agilent Technologies (supplier document library)",
+      "kind": "supplier_datasheet",
+      "access_level": "full_text_accessed",
+      "accessed_on": "2026-11-23",
+      "license_note": "Public manufacturer package insert.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "application",
+          "text": "States use on formalin-fixed paraffin-embedded sections.",
+          "quote": "The antibody can be used for labeling paraffin-embedded tissue sections fixed in formalin.",
+          "verbatim": true
+        },
+        {
+          "id": "C2",
+          "about": "marker",
+          "text": "States the antibody labels most epithelial cells.",
+          "quote": "labels most epithelial cells",
+          "verbatim": true
+        },
+        {
+          "id": "C3",
+          "about": "regulatory",
+          "text": "Labelled for in vitro diagnostic use.",
+          "quote": "For in vitro diagnostic use.",
+          "verbatim": true
+        },
+        {
+          "id": "C4",
+          "about": "limitation",
+          "text": "In FFPE tissue from sites with little epithelial antigen (e.g. hepatocellular, lung) results are less satisfactory than frozen; negative FFPE results should be interpreted with caution.",
+          "quote": null,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "S-AGI-M3612-PAGE",
+      "title": "E-Cadherin Antibody (Concentrate) | Agilent",
+      "url": "https://agilent.com/en/product/immunohistochemistry/antibodies-controls/primary-antibodies/e-cadherin-(concentrate)-76584",
+      "publisher": "Agilent Technologies (supplier)",
+      "kind": "supplier_product_page",
+      "access_level": "public_metadata",
+      "accessed_on": "2026-11-23",
+      "license_note": "Public supplier web page.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "identity",
+          "text": "Clone NCH-38, mouse monoclonal anti-human, IgG1 kappa, code M3612; recognises the 120 kDa mature E-cadherin.",
+          "quote": null,
+          "verbatim": true
+        },
+        {
+          "id": "C2",
+          "about": "application",
+          "text": "Spec table lists application 'Frozen, Formalin, HIER'; page does not state RUO or IVD.",
+          "quote": null,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "S-GUDID-M3612",
+      "title": "AccessGUDID device record DI 05700571102404 (Mono Mo A-Hu E-cadherin Cl NCH-38)",
+      "url": "https://accessgudid.nlm.nih.gov/devices/05700571102404",
+      "publisher": "U.S. NLM / FDA AccessGUDID",
+      "kind": "registry_record",
+      "access_level": "public_metadata",
+      "accessed_on": "2026-11-23",
+      "license_note": "U.S. government public record.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "identity",
+          "text": "Model M3612, Agilent Technologies; GMDN 'Cadherin protein IVD, antibody'; FDA product code NJT.",
+          "quote": null,
+          "verbatim": true
+        },
+        {
+          "id": "C2",
+          "about": "regulatory",
+          "text": "Registered as an IVD device.",
+          "quote": null,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "S-NORDIQC-ECAD-R74",
+      "title": "NordiQC assessment, E-cadherin, run 74 (2025)",
+      "url": "https://nordiqc.org/downloads/assessments/204_43.pdf",
+      "publisher": "NordiQC (external quality assessment scheme)",
+      "kind": "eqa_report",
+      "access_level": "full_text_accessed",
+      "accessed_on": "2026-11-23",
+      "license_note": "Publicly downloadable EQA report.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "independent_validation",
+          "text": "430 labs; 76% sufficient overall. Dako/Agilent NCH-38 concentrate: 68 protocols, 91% sufficient, 56% optimal.",
+          "quote": null,
+          "verbatim": true,
+          "reagents": [
+            "R-AGI-M3612"
+          ],
+          "metric": 0.91
+        },
+        {
+          "id": "C2",
+          "about": "independent_validation",
+          "text": "Roche/Ventana clone 36 RTU 790-4497 (vendor settings): 34 protocols, 97% sufficient, 71% optimal.",
+          "quote": null,
+          "verbatim": true,
+          "reagents": [
+            "R-VEN-ECAD36"
+          ],
+          "metric": 0.97
+        },
+        {
+          "id": "C3",
+          "about": "against",
+          "text": "EP700Y and 36B5 were less successful; insufficient results mostly poor signal-to-noise or background.",
+          "quote": "The rmAb clone EP700Y and mAb clone 36B5 were less successful.",
+          "verbatim": true,
+          "reagents": [
+            "R-CM-EP700Y",
+            "R-LEI-36B5"
+          ],
+          "metric": null
+        },
+        {
+          "id": "C4",
+          "about": "limitation",
+          "text": "36B5 showed aberrant cytoplasmic staining in some tissues; pretreatment efficiency was a key performance factor.",
+          "quote": null,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "S-NORDIQC-ECAD-R53",
+      "title": "NordiQC assessment, E-cadherin, run 53 (2018)",
+      "url": "https://www.nordiqc.org/downloads/assessments/104_43.pdf",
+      "publisher": "NordiQC (external quality assessment scheme)",
+      "kind": "eqa_report",
+      "access_level": "full_text_accessed",
+      "accessed_on": "2026-11-23",
+      "license_note": "Publicly downloadable EQA report.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "independent_validation",
+          "text": "NCH-38 concentrate (Dako and others): 82 protocols, 94% sufficient.",
+          "quote": null,
+          "verbatim": true,
+          "reagents": [
+            "R-AGI-M3612"
+          ],
+          "metric": 0.94
+        },
+        {
+          "id": "C2",
+          "about": "independent_validation",
+          "text": "Clone 36 RTU 790-4497 (Ventana): 68 protocols, 96% sufficient.",
+          "quote": null,
+          "verbatim": true,
+          "reagents": [
+            "R-VEN-ECAD36"
+          ],
+          "metric": 0.96
+        },
+        {
+          "id": "C3",
+          "about": "against",
+          "text": "EP700Y RTU 760-4440 (Ventana): 17 protocols, 13% sufficient; poor signal-to-noise or false positive staining.",
+          "quote": null,
+          "verbatim": true,
+          "reagents": [
+            "R-CM-EP700Y"
+          ],
+          "metric": 0.13
+        },
+        {
+          "id": "C4",
+          "about": "independent_validation",
+          "text": "mAb 36B5 concentrate (Leica): 13 protocols, 92% sufficient, but few optimal results.",
+          "quote": null,
+          "verbatim": true,
+          "reagents": [
+            "R-LEI-36B5"
+          ],
+          "metric": 0.92
+        }
+      ]
+    },
+    {
+      "id": "S-ROCHE-CAM52",
+      "title": "anti-Cytokeratin (CAM 5.2) Mouse Monoclonal Primary Antibody (RTD000665)",
+      "url": "https://diagnostics.roche.com/au/en/products/lab/cytokeratin-cam-5-2-rtd000665.html",
+      "publisher": "Roche Diagnostics (supplier, AU site)",
+      "kind": "supplier_product_page",
+      "access_level": "full_text_accessed",
+      "accessed_on": "2026-11-23",
+      "license_note": "Public supplier web page; regional (AU) listing.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "identity",
+          "text": "Clone CAM 5.2, mouse monoclonal; ordering 790-4555 (50 tests) / 06 478 425 001; BenchMark platform.",
+          "quote": null,
+          "verbatim": true
+        },
+        {
+          "id": "C2",
+          "about": "application",
+          "text": "IVD intended use on FFPE sections stained on a BenchMark instrument.",
+          "quote": "in sections of formalin-fixed, paraffin-embedded tissue stained on a BenchMark IHC/ISH instrument",
+          "verbatim": true
+        },
+        {
+          "id": "C3",
+          "about": "marker",
+          "text": "Supplier states the target as CK7 and CK8 (not CK8/CK18 as the clone is commonly labelled).",
+          "quote": "qualitative immunohistochemical detection of cytokeratin 7 (CK7) and cytokeratin 8 (CK8)",
+          "verbatim": true
+        },
+        {
+          "id": "C4",
+          "about": "regulatory",
+          "text": "IVD; interpretation by a qualified pathologist.",
+          "quote": null,
+          "verbatim": true
+        }
+      ]
+    },
+    {
+      "id": "S-BD-664914",
+      "title": "BD Anti-Cytokeratin Purified (664914)",
+      "url": "https://www.bdbiosciences.com/en-es/products/reagents/flow-cytometry-reagents/clinical-discovery-research/single-color-antibodies-ruo-gmp/anti-cytokeratin-purified.664914",
+      "publisher": "BD Biosciences (supplier)",
+      "kind": "supplier_product_page",
+      "access_level": "partial",
+      "accessed_on": "2026-11-23",
+      "license_note": "Public supplier page; only the first part was read verbatim, the remainder via summary.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "identity",
+          "text": "Clone CAM5.2, mouse IgG2a, catalog 664914, RUO (GMP).",
+          "quote": null,
+          "verbatim": false
+        },
+        {
+          "id": "C2",
+          "about": "application",
+          "text": "Listed under flow cytometry reagents; summary mentions paraffin sections but IHC on FFPE was not confirmed in text actually read.",
+          "quote": null,
+          "verbatim": false
+        },
+        {
+          "id": "C3",
+          "about": "marker",
+          "text": "Summary states targets CK7 and CK8; verbatim metadata mentions CK8 only.",
+          "quote": null,
+          "verbatim": false
+        }
+      ]
+    },
+    {
+      "id": "S-HPA-KRT8",
+      "title": "Human Protein Atlas: KRT8 tissue expression (primary data)",
+      "url": "https://www.proteinatlas.org/ENSG00000170421-KRT8/tissue/primary+data",
+      "publisher": "Human Protein Atlas (CC BY-SA 4.0)",
+      "kind": "atlas_record",
+      "access_level": "partial",
+      "accessed_on": "2026-11-23",
+      "license_note": "HPA data are CC BY-SA 4.0; attribution required. Only part of the page was read verbatim.",
+      "claims": [
+        {
+          "id": "C1",
+          "about": "marker",
+          "text": "KRT8 protein shows cytoplasmic/membranous expression in most glandular epithelia (summary of page, not verbatim).",
+          "quote": "Cytoplasmic and membranous expression in most glandular epithelia, renal tubules and pneumocytes.",
+          "verbatim": false
+        },
+        {
+          "id": "C2",
+          "about": "identity",
+          "text": "Antibodies listed for KRT8: HPA049866, CAB000131, CAB001696; supplier/clone not shown on the part read.",
+          "quote": null,
+          "verbatim": true
+        }
+      ]
+    }
+  ]
+}

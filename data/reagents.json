@@ -1,0 +1,814 @@
+{
+  "_about": "Individual commercial reagents. Every identity field is {value, status, sources}. status: verified = seen on a supplier page, IFU or registry actually read; unverified = only named in a secondary source (e.g. EQA report) or not checked; missing = not found; conflicting = sources disagree. Values are never filled in from memory.",
+  "reagents": [
+    {
+      "id": "R-AGI-M3515",
+      "marker": "pan_ck_ae1ae3",
+      "product_name": "Monoclonal Mouse Anti-Human Cytokeratin, Clones AE1/AE3 (concentrate)",
+      "fields": {
+        "supplier": {
+          "value": "Agilent (Dako)",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M3515-PAGE:C1",
+            "S-GUDID-M3515:C1"
+          ]
+        },
+        "catalog": {
+          "value": "M3515",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M3515-PAGE:C1",
+            "S-SCICRUNCH-AB_2132885:C1",
+            "S-GUDID-M3515:C1"
+          ]
+        },
+        "clone": {
+          "value": "AE1/AE3",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M3515-PAGE:C1",
+            "S-AGI-M3515-IFU:C1"
+          ]
+        },
+        "host_isotype": {
+          "value": "Mouse IgG1 kappa",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M3515-PAGE:C1"
+          ]
+        },
+        "rrid": {
+          "value": "AB_2132885",
+          "status": "verified",
+          "sources": [
+            "S-SCICRUNCH-AB_2132885:C1"
+          ]
+        },
+        "regulatory": {
+          "value": "IVD (package insert, GUDID)",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M3515-IFU:C3",
+            "S-GUDID-M3515:C2"
+          ]
+        },
+        "format": {
+          "value": "Concentrate (platform-agnostic)",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M3515-PAGE:C1"
+          ]
+        }
+      },
+      "application_claims": [
+        {
+          "source": "S-AGI-M3515-IFU:C1",
+          "strength": 1.0,
+          "note": "Explicit FFPE statement in package insert (full text)."
+        },
+        {
+          "source": "S-AGI-M3515-PAGE:C2",
+          "strength": 0.6,
+          "note": "Spec table lists formalin application."
+        }
+      ],
+      "independent_validation": [
+        "S-NORDIQC-CKPAN-R71:C1",
+        "S-NORDIQC-CKPAN-R54:C1",
+        "S-SCICRUNCH-AB_2132885:C2"
+      ],
+      "availability": {
+        "status": "restricted",
+        "sources": [
+          "S-AGI-M3515-PAGE:C3"
+        ],
+        "note": "Current supplier page, but states not available to the general public; ordering likely via institutional account. Check regional availability."
+      },
+      "caveats": [
+        "IVD-labelled product used here as a research reagent; follow your institution's policy for RUO vs IVD use.",
+        "NordiQC pass rate for the concentrate (76%) is lower than for Agilent's RTU formats; performance is protocol and platform dependent.",
+        "Package insert read from a third-party mirror (rev. 2020.07); confirm current revision with supplier."
+      ]
+    },
+    {
+      "id": "R-AGI-GA053",
+      "marker": "pan_ck_ae1ae3",
+      "product_name": "Cytokeratin AE1/AE3 ready-to-use (Dako Omnis), GA053",
+      "fields": {
+        "supplier": {
+          "value": "Agilent (Dako)",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C2"
+          ]
+        },
+        "catalog": {
+          "value": "GA053",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C2",
+            "S-NORDIQC-CKPAN-R54:C2"
+          ]
+        },
+        "clone": {
+          "value": "AE1/AE3",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C2"
+          ]
+        },
+        "host_isotype": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "rrid": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "regulatory": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "format": {
+          "value": "RTU, Dako Omnis platform",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C2"
+          ]
+        }
+      },
+      "application_claims": [
+        {
+          "source": "S-NORDIQC-CKPAN-R71:C2",
+          "strength": 0.5,
+          "note": "EQA on tissue sections; no supplier document read for this code."
+        }
+      ],
+      "independent_validation": [
+        "S-NORDIQC-CKPAN-R71:C2",
+        "S-NORDIQC-CKPAN-R54:C2"
+      ],
+      "availability": {
+        "status": "unknown",
+        "sources": [],
+        "note": "No supplier page read for GA053."
+      },
+      "caveats": [
+        "Platform-locked RTU: only relevant if the lab runs a Dako Omnis stainer.",
+        "Identity fields come from the EQA report only; supplier datasheet not read."
+      ]
+    },
+    {
+      "id": "R-NB-BS5",
+      "marker": "pan_ck_ae1ae3",
+      "product_name": "Pan-cytokeratin clone BS5 (concentrate)",
+      "fields": {
+        "supplier": {
+          "value": "Nordic Biosite",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C3"
+          ]
+        },
+        "catalog": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "clone": {
+          "value": "BS5",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C3",
+            "S-NORDIQC-CKPAN-R54:C3"
+          ]
+        },
+        "host_isotype": {
+          "value": "Mouse monoclonal (mAb per NordiQC)",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C3"
+          ]
+        },
+        "rrid": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "regulatory": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "format": {
+          "value": "Concentrate",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C3"
+          ]
+        }
+      },
+      "application_claims": [
+        {
+          "source": "S-NORDIQC-CKPAN-R71:C3",
+          "strength": 0.5,
+          "note": "EQA evidence only; no supplier datasheet read."
+        }
+      ],
+      "independent_validation": [
+        "S-NORDIQC-CKPAN-R71:C3",
+        "S-NORDIQC-CKPAN-R54:C3"
+      ],
+      "availability": {
+        "status": "unknown",
+        "sources": [],
+        "note": "Supplier page not read; catalog number not verified."
+      },
+      "caveats": [
+        "Strongest independent EQA performance in this evidence set, but the product cannot yet be ordered from this record: catalog number is missing.",
+        "Clone not covered by a Clone/NCBI/Antibody Registry lookup in this build."
+      ]
+    },
+    {
+      "id": "R-AGI-M0804",
+      "marker": "epcam",
+      "product_name": "Monoclonal Mouse Anti-Human Epithelial Antigen, Clone Ber-EP4 (concentrate)",
+      "fields": {
+        "supplier": {
+          "value": "Agilent (Dako)",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M0804-PAGE:C1",
+            "S-AGI-M0804-IFU:C1"
+          ]
+        },
+        "catalog": {
+          "value": "M0804",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M0804-PAGE:C1"
+          ]
+        },
+        "clone": {
+          "value": "Ber-EP4",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M0804-PAGE:C1",
+            "S-AGI-M0804-IFU:C1"
+          ]
+        },
+        "host_isotype": {
+          "value": "Mouse IgG1 kappa",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M0804-PAGE:C1"
+          ]
+        },
+        "rrid": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "regulatory": {
+          "value": "IVD (package insert)",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M0804-IFU:C3"
+          ]
+        },
+        "format": {
+          "value": "Concentrate",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M0804-PAGE:C1"
+          ]
+        }
+      },
+      "application_claims": [
+        {
+          "source": "S-AGI-M0804-IFU:C1",
+          "strength": 1.0,
+          "note": "Explicit FFPE statement in current supplier package insert (full text)."
+        },
+        {
+          "source": "S-AGI-M0804-PAGE:C2",
+          "strength": 0.6,
+          "note": "Spec table lists formalin application."
+        }
+      ],
+      "independent_validation": [],
+      "availability": {
+        "status": "listed",
+        "sources": [
+          "S-AGI-M0804-PAGE:C1"
+        ],
+        "note": "Listed on current supplier page."
+      },
+      "caveats": [
+        "No independent (EQA or literature) evidence read for this product.",
+        "IVD-labelled product used as a research reagent.",
+        "IFU warns FFPE sensitivity is reduced in some tissues."
+      ]
+    },
+    {
+      "id": "R-AGI-M3612",
+      "marker": "ecad",
+      "product_name": "Monoclonal Mouse Anti-Human E-Cadherin, Clone NCH-38 (concentrate)",
+      "fields": {
+        "supplier": {
+          "value": "Agilent (Dako)",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M3612-PAGE:C1",
+            "S-GUDID-M3612:C1"
+          ]
+        },
+        "catalog": {
+          "value": "M3612",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M3612-PAGE:C1",
+            "S-GUDID-M3612:C1"
+          ]
+        },
+        "clone": {
+          "value": "NCH-38",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M3612-PAGE:C1"
+          ]
+        },
+        "host_isotype": {
+          "value": "Mouse IgG1 kappa",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M3612-PAGE:C1"
+          ]
+        },
+        "rrid": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "regulatory": {
+          "value": "IVD (GUDID)",
+          "status": "verified",
+          "sources": [
+            "S-GUDID-M3612:C2"
+          ]
+        },
+        "format": {
+          "value": "Concentrate",
+          "status": "verified",
+          "sources": [
+            "S-AGI-M3612-PAGE:C1"
+          ]
+        }
+      },
+      "application_claims": [
+        {
+          "source": "S-AGI-M3612-PAGE:C2",
+          "strength": 0.6,
+          "note": "Spec table lists formalin application; package insert not read."
+        }
+      ],
+      "independent_validation": [
+        "S-NORDIQC-ECAD-R74:C1",
+        "S-NORDIQC-ECAD-R53:C1"
+      ],
+      "availability": {
+        "status": "listed",
+        "sources": [
+          "S-AGI-M3612-PAGE:C1"
+        ],
+        "note": "Listed on current supplier page."
+      },
+      "caveats": [
+        "Excellent reagent-level evidence, but E-cadherin is a weaker general epithelial marker than keratins (see marker caveats).",
+        "Package insert not read; FFPE claim rests on supplier spec table plus EQA."
+      ]
+    },
+    {
+      "id": "R-VEN-ECAD36",
+      "marker": "ecad",
+      "product_name": "E-cadherin clone 36 ready-to-use (Ventana BenchMark), 790-4497",
+      "fields": {
+        "supplier": {
+          "value": "Roche / Ventana",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-ECAD-R74:C2"
+          ]
+        },
+        "catalog": {
+          "value": "790-4497",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-ECAD-R74:C2",
+            "S-NORDIQC-ECAD-R53:C2"
+          ]
+        },
+        "clone": {
+          "value": "36",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-ECAD-R74:C2"
+          ]
+        },
+        "host_isotype": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "rrid": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "regulatory": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "format": {
+          "value": "RTU, Ventana BenchMark platform",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-ECAD-R74:C2"
+          ]
+        }
+      },
+      "application_claims": [
+        {
+          "source": "S-NORDIQC-ECAD-R74:C2",
+          "strength": 0.5,
+          "note": "EQA evidence only."
+        }
+      ],
+      "independent_validation": [
+        "S-NORDIQC-ECAD-R74:C2",
+        "S-NORDIQC-ECAD-R53:C2"
+      ],
+      "availability": {
+        "status": "unknown",
+        "sources": [],
+        "note": "Supplier page not read."
+      },
+      "caveats": [
+        "Platform-locked RTU (Ventana BenchMark).",
+        "Identity from EQA report only."
+      ]
+    },
+    {
+      "id": "R-ROCHE-CAM52",
+      "marker": "ck8_18",
+      "product_name": "anti-Cytokeratin (CAM 5.2) Mouse Monoclonal Primary Antibody (Ventana RTU)",
+      "fields": {
+        "supplier": {
+          "value": "Roche / Ventana",
+          "status": "verified",
+          "sources": [
+            "S-ROCHE-CAM52:C1"
+          ]
+        },
+        "catalog": {
+          "value": "790-4555 (ordering no. 06 478 425 001)",
+          "status": "verified",
+          "sources": [
+            "S-ROCHE-CAM52:C1"
+          ]
+        },
+        "clone": {
+          "value": "CAM 5.2",
+          "status": "verified",
+          "sources": [
+            "S-ROCHE-CAM52:C1"
+          ]
+        },
+        "host_isotype": {
+          "value": "Mouse monoclonal (isotype not stated)",
+          "status": "verified",
+          "sources": [
+            "S-ROCHE-CAM52:C1"
+          ]
+        },
+        "rrid": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "regulatory": {
+          "value": "IVD",
+          "status": "verified",
+          "sources": [
+            "S-ROCHE-CAM52:C4"
+          ]
+        },
+        "format": {
+          "value": "RTU, Ventana BenchMark platform",
+          "status": "verified",
+          "sources": [
+            "S-ROCHE-CAM52:C1"
+          ]
+        },
+        "target": {
+          "value": "CK7 and CK8 per supplier; commonly labelled CK8/18",
+          "status": "conflicting",
+          "sources": [
+            "S-ROCHE-CAM52:C3"
+          ]
+        }
+      },
+      "application_claims": [
+        {
+          "source": "S-ROCHE-CAM52:C2",
+          "strength": 1.0,
+          "note": "Explicit FFPE intended use (full page read)."
+        }
+      ],
+      "independent_validation": [],
+      "availability": {
+        "status": "listed",
+        "sources": [
+          "S-ROCHE-CAM52:C1"
+        ],
+        "note": "Listed on Roche AU site; check your region."
+      },
+      "caveats": [
+        "Platform-locked RTU (BenchMark).",
+        "Target specificity conflict: supplier says CK7/CK8, not CK8/CK18.",
+        "No independent EQA evidence read for CAM 5.2."
+      ]
+    },
+    {
+      "id": "R-BD-664914",
+      "marker": "ck8_18",
+      "product_name": "BD Anti-Cytokeratin Purified, clone CAM5.2",
+      "fields": {
+        "supplier": {
+          "value": "BD Biosciences",
+          "status": "verified",
+          "sources": [
+            "S-BD-664914:C1"
+          ]
+        },
+        "catalog": {
+          "value": "664914",
+          "status": "verified",
+          "sources": [
+            "S-BD-664914:C1"
+          ]
+        },
+        "clone": {
+          "value": "CAM5.2",
+          "status": "unverified",
+          "sources": [
+            "S-BD-664914:C1"
+          ]
+        },
+        "host_isotype": {
+          "value": "Mouse IgG2a",
+          "status": "unverified",
+          "sources": [
+            "S-BD-664914:C1"
+          ]
+        },
+        "rrid": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "regulatory": {
+          "value": "RUO (GMP)",
+          "status": "unverified",
+          "sources": [
+            "S-BD-664914:C1"
+          ]
+        },
+        "format": {
+          "value": "Purified",
+          "status": "verified",
+          "sources": [
+            "S-BD-664914:C1"
+          ]
+        },
+        "target": {
+          "value": "CK7/CK8 (summary) vs CK8 (page metadata)",
+          "status": "conflicting",
+          "sources": [
+            "S-BD-664914:C3"
+          ]
+        }
+      },
+      "application_claims": [
+        {
+          "source": "S-BD-664914:C2",
+          "strength": 0.2,
+          "note": "Listed as a flow cytometry reagent; FFPE IHC use not confirmed in text actually read."
+        }
+      ],
+      "independent_validation": [],
+      "availability": {
+        "status": "listed",
+        "sources": [
+          "S-BD-664914:C1"
+        ],
+        "note": "Listed on supplier page."
+      },
+      "caveats": [
+        "Application uncertain: FFPE IHC suitability not confirmed.",
+        "Most identity fields read from a page summary, not verbatim text."
+      ]
+    },
+    {
+      "id": "R-LEI-AE1AE3",
+      "marker": "pan_ck_ae1ae3",
+      "product_name": "Leica Biosystems AE1/AE3 (concentrate and RTU, incl. PA0094/PA0909)",
+      "fields": {
+        "supplier": {
+          "value": "Leica Biosystems",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C4"
+          ]
+        },
+        "catalog": {
+          "value": "PA0094 / PA0909 (RTU); concentrate code not read",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C4"
+          ]
+        },
+        "clone": {
+          "value": "AE1/AE3",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C4"
+          ]
+        },
+        "rrid": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        }
+      },
+      "application_claims": [],
+      "independent_validation": [],
+      "negative_evidence": [
+        "S-NORDIQC-CKPAN-R71:C4"
+      ],
+      "availability": {
+        "status": "unknown",
+        "sources": [],
+        "note": "Supplier page not read."
+      },
+      "caveats": [
+        "Same clone as the top pick, different supplier: EQA performance was inferior. Clone name alone does not identify a good reagent."
+      ]
+    },
+    {
+      "id": "R-AGI-MNF116",
+      "marker": "pan_ck_ae1ae3",
+      "product_name": "Cytokeratin clone MNF116 (Dako/Agilent)",
+      "fields": {
+        "supplier": {
+          "value": "Agilent (Dako)",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C5"
+          ]
+        },
+        "catalog": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        },
+        "clone": {
+          "value": "MNF116",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-CKPAN-R71:C5"
+          ]
+        },
+        "rrid": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        }
+      },
+      "application_claims": [],
+      "independent_validation": [],
+      "negative_evidence": [
+        "S-NORDIQC-CKPAN-R71:C5",
+        "S-NORDIQC-CKPAN-R54:C4"
+      ],
+      "availability": {
+        "status": "unknown",
+        "sources": [],
+        "note": ""
+      },
+      "caveats": [
+        "EQA explicitly advises against this clone for CK-PAN."
+      ]
+    },
+    {
+      "id": "R-CM-EP700Y",
+      "marker": "ecad",
+      "product_name": "E-cadherin rabbit mAb clone EP700Y (Cell Marque concentrate; Ventana RTU 760-4440)",
+      "fields": {
+        "supplier": {
+          "value": "Cell Marque / Ventana",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-ECAD-R74:C3"
+          ]
+        },
+        "catalog": {
+          "value": "760-4440 (RTU)",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-ECAD-R53:C3"
+          ]
+        },
+        "clone": {
+          "value": "EP700Y",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-ECAD-R74:C3"
+          ]
+        },
+        "rrid": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        }
+      },
+      "application_claims": [],
+      "independent_validation": [],
+      "negative_evidence": [
+        "S-NORDIQC-ECAD-R74:C3",
+        "S-NORDIQC-ECAD-R53:C3"
+      ],
+      "availability": {
+        "status": "unknown",
+        "sources": [],
+        "note": ""
+      },
+      "caveats": [
+        "Low EQA pass rates in 2018 and 2025."
+      ]
+    },
+    {
+      "id": "R-LEI-36B5",
+      "marker": "ecad",
+      "product_name": "E-cadherin clone 36B5 (Leica concentrate; RTU PA0387)",
+      "fields": {
+        "supplier": {
+          "value": "Leica Biosystems",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-ECAD-R74:C3"
+          ]
+        },
+        "catalog": {
+          "value": "PA0387 (RTU)",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-ECAD-R74:C3"
+          ]
+        },
+        "clone": {
+          "value": "36B5",
+          "status": "unverified",
+          "sources": [
+            "S-NORDIQC-ECAD-R74:C3"
+          ]
+        },
+        "rrid": {
+          "value": null,
+          "status": "missing",
+          "sources": []
+        }
+      },
+      "application_claims": [],
+      "independent_validation": [
+        "S-NORDIQC-ECAD-R53:C4"
+      ],
+      "negative_evidence": [
+        "S-NORDIQC-ECAD-R74:C3"
+      ],
+      "availability": {
+        "status": "unknown",
+        "sources": [],
+        "note": ""
+      },
+      "caveats": [
+        "Low EQA success in 2025 and aberrant cytoplasmic staining noted. (2018 run showed 92% sufficient for the concentrate: results conflict across runs.)"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+# abtriage default configuration.
+# Site admins: copy this file, edit it, and pass it with --config. Any key you
+# omit falls back to these defaults. Scientists can override single keys on the
+# command line with --set, e.g.  --set weights.availability=0.05
+
+[output]
+template = "pi"          # "pi" (concise PI summary) | "audit" (technical/audit) | "json"
+verbosity = 2            # 1 = terse, 2 = normal, 3 = include every evidence quote
+shortlist_size = 5       # max reagents shown in the ranked shortlist
+show_excluded = true     # list reagents that were considered but not shortlisted
+
+# Ranking criteria. Each criterion is scored 0..1 from cited evidence only;
+# a criterion with no evidence scores 0 and is flagged as missing (never imputed).
+# Weights are normalised to sum to 1 at load time.
+[weights]
+marker_support = 0.25          # is the marker itself a well-established epithelial marker?
+application_evidence = 0.30    # product-level evidence for IHC on FFPE human tissue
+independent_validation = 0.20  # third-party evidence (EQA schemes, atlases, literature)
+identifiability = 0.15         # supplier + catalog + clone (+ RRID) verified
+availability = 0.10            # listed as a current product on a public supplier page
+
+[ranking]
+min_score = 0.35               # below this a reagent is not shortlisted
+# Full-text evidence actually read counts fully; metadata-only evidence is discounted.
+metadata_only_discount = 0.5
+# Each unverified or conflicting identity field subtracts this from the score.
+unverified_field_penalty = 0.03
+# "IVD/clinical" products are allowed as research reagents but always caveated.
+prefer_ruo = false
+
+[scope]
+species = "human"
+sample_type = "FFPE"
+application = "IHC"
+# Markers the system is allowed to consider for "identify epithelial cells".
+markers = ["pan_ck_ae1ae3", "ck8_18", "epcam", "ecad"]
+
+# Terminology shown to the user. Change labels without touching code.
+[terminology]
+style = "lab"                  # "lab" uses common lab names, "gene" uses HGNC symbols
+[terminology.labels]
+pan_ck_ae1ae3 = { lab = "Pan-cytokeratin", gene = "KRT (multiple type I + II keratins)" }
+ck8_18 = { lab = "Cytokeratin 8/18 (CK8/18)", gene = "KRT8 / KRT18" }
+epcam = { lab = "EpCAM (Ber-EP4)", gene = "EPCAM" }
+ecad = { lab = "E-cadherin", gene = "CDH1" }
+
+[live]
+enabled = false                # live public lookups are opt-in (--live)
+timeout_seconds = 10
+cache_dir = ".cache/abtriage"
+user_agent = "abtriage/0.1 (research reagent triage; contact: site-admin)"
+europepmc = true
+hpa = true
+
+[guardrails]
+# Requests matching these categories are refused or trimmed (see guardrails.py).
+refuse_protocols = true
+refuse_clinical = true
+quarantine_instructions_in_sources = true
+
+[agent]
+# LLM agent mode (Claude tool use). Needs `pip install anthropic` (Python 3.10+) and
+# ANTHROPIC_API_KEY in the environment. The pipeline above still does scoring and guardrails.
+model = "claude-opus-5-5"
+effort = "high"                # low | medium | high | xhigh | max

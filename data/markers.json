@@ -1,0 +1,137 @@
+{
+  "_about": "Marker-level evidence. support is the curator's 0..1 judgement of how well the marker identifies epithelial cells in human FFPE IHC, and must cite sources. Statements tagged curator_assertion are background knowledge NOT backed by a source in this store; they are always shown as such and never raise a score.",
+  "markers": [
+    {
+      "id": "pan_ck_ae1ae3",
+      "genes": [
+        "KRT1-8",
+        "KRT10",
+        "KRT13-16",
+        "KRT19"
+      ],
+      "aliases": [
+        "pan-cytokeratin",
+        "pan-keratin",
+        "CK-PAN",
+        "AE1/AE3",
+        "cytokeratin",
+        "keratin"
+      ],
+      "support": 0.9,
+      "support_sources": [
+        "S-AGI-M3515-IFU:C1",
+        "S-AGI-M3515-IFU:C2",
+        "S-NORDIQC-CKPAN-R71:C1"
+      ],
+      "rationale": "Broad keratin cocktail covering acidic and basic keratins; supplier IFU states it detects most epithelial cytokeratins in FFPE tissue; subject of a dedicated public EQA module (CK-PAN).",
+      "caveats": [
+        {
+          "text": "Some non-epithelial cells and rare non-epithelial tumours can react (stated in the M3515 IFU).",
+          "source": "S-AGI-M3515-IFU:C4"
+        },
+        {
+          "text": "Coverage of individual keratins differs between cocktails/clones; a 'pan' label does not guarantee every epithelium is detected.",
+          "curator_assertion": true
+        }
+      ],
+      "search_term": "AE1/AE3"
+    },
+    {
+      "id": "ck8_18",
+      "genes": [
+        "KRT8",
+        "KRT18"
+      ],
+      "aliases": [
+        "CK8/18",
+        "CK8",
+        "CK18",
+        "CAM5.2",
+        "CAM 5.2",
+        "low molecular weight keratin",
+        "simple epithelia"
+      ],
+      "support": 0.7,
+      "support_sources": [
+        "S-HPA-KRT8:C1",
+        "S-ROCHE-CAM52:C3"
+      ],
+      "rationale": "KRT8 is expressed in most glandular (simple) epithelia per HPA; useful for simple/glandular epithelium but narrower than pan-keratin.",
+      "caveats": [
+        {
+          "text": "CONFLICT: CAM 5.2 is commonly called a 'CK8/18' antibody, but the Roche IVD listing states its targets as CK7 and CK8.",
+          "source": "S-ROCHE-CAM52:C3",
+          "conflict": true
+        },
+        {
+          "text": "HPA statement was read via a page summary, not verbatim.",
+          "source": "S-HPA-KRT8:C1"
+        },
+        {
+          "text": "Squamous epithelia typically stain weakly or not at all with low-molecular-weight keratin antibodies.",
+          "curator_assertion": true
+        }
+      ],
+      "search_term": "CAM5.2"
+    },
+    {
+      "id": "epcam",
+      "genes": [
+        "EPCAM"
+      ],
+      "aliases": [
+        "EpCAM",
+        "Ber-EP4",
+        "BerEP4",
+        "epithelial antigen",
+        "TACSTD1",
+        "CD326"
+      ],
+      "support": 0.6,
+      "support_sources": [
+        "S-AGI-M0804-IFU:C2"
+      ],
+      "rationale": "Supplier IFU states Ber-EP4 labels most epithelial cells; membrane marker, mostly used for glandular/adenocarcinoma classification.",
+      "caveats": [
+        {
+          "text": "IFU: FFPE results less satisfactory in tissues with little antigen (e.g. hepatocellular, lung); negative FFPE results need caution.",
+          "source": "S-AGI-M0804-IFU:C4"
+        },
+        {
+          "text": "Not a dedicated NordiQC module in this evidence set; no independent EQA data read.",
+          "curator_assertion": true
+        }
+      ],
+      "search_term": "Ber-EP4"
+    },
+    {
+      "id": "ecad",
+      "genes": [
+        "CDH1"
+      ],
+      "aliases": [
+        "E-cadherin",
+        "ECAD",
+        "CDH1",
+        "NCH-38"
+      ],
+      "support": 0.5,
+      "support_sources": [
+        "S-AGI-M3612-PAGE:C1",
+        "S-NORDIQC-ECAD-R74:C1"
+      ],
+      "rationale": "Epithelial adhesion molecule with strong, well-characterised IHC reagents; however it is mainly used for classification (e.g. breast ductal vs lobular), so it is a weaker 'identify all epithelial cells' marker than keratins.",
+      "caveats": [
+        {
+          "text": "E-cadherin expression can be reduced or lost in some epithelial tumours, so absence does not exclude epithelial origin.",
+          "curator_assertion": true
+        },
+        {
+          "text": "Sources in this store describe E-cadherin as an adhesion molecule but do not state it identifies all epithelia.",
+          "source": "S-AGI-M3612-PAGE:C1"
+        }
+      ],
+      "search_term": "E-cadherin"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+# Example site override for a pathology core that cares most about
+# independent validation and wants HGNC gene symbols in reports.
+[output]
+template = "audit"
+verbosity = 3
+
+[weights]
+independent_validation = 0.35
+application_evidence = 0.30
+marker_support = 0.15
+identifiability = 0.15
+availability = 0.05
+
+[terminology]
+style = "gene"

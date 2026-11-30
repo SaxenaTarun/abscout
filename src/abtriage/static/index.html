@@ -1,0 +1,659 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AbScout · evidence-ranked antibody triage</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#15181d; --muted:#5d6570; --line:#e1e4e9; --soft:#f0f2f5;
+  --accent:#2457c5; --accent-ink:#fff;
+  --ok:#1f7a3d; --ok-bg:#e8f5ec; --warn:#8a5a00; --warn-bg:#fff4dc; --bad:#b3261e; --bad-bg:#fdecea; --info-bg:#eaf1fd;
+  --c1:#2457c5; --c2:#0f8b8d; --c3:#7b4cc2; --c4:#d07a1a; --c5:#5b8c2a;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1115; --panel:#171a20; --ink:#e7eaee; --muted:#9aa3ae; --line:#2a2f38; --soft:#1f232a;
+    --accent:#6b9bff; --accent-ink:#0f1115;
+    --ok:#6fd08f; --ok-bg:#16291e; --warn:#f0c36a; --warn-bg:#2d2512; --bad:#ff8a80; --bad-bg:#331a19; --info-bg:#18233a;
+    --c1:#6b9bff; --c2:#3cc4c6; --c3:#b18cf0; --c4:#f0a35a; --c5:#9ccc65;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1115; --panel:#171a20; --ink:#e7eaee; --muted:#9aa3ae; --line:#2a2f38; --soft:#1f232a;
+  --accent:#6b9bff; --accent-ink:#0f1115;
+  --ok:#6fd08f; --ok-bg:#16291e; --warn:#f0c36a; --warn-bg:#2d2512; --bad:#ff8a80; --bad-bg:#331a19; --info-bg:#18233a;
+  --c1:#6b9bff; --c2:#3cc4c6; --c3:#b18cf0; --c4:#f0a35a; --c5:#9ccc65;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:14px 24px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+header h1{font-size:16px;margin:0;font-weight:650;letter-spacing:-.01em}
+header h1 .tag{font-size:12.5px;font-weight:500;color:var(--muted);margin-left:8px;letter-spacing:0}
+@media (max-width:600px){header h1 .tag{display:none}}
+header .tag{font-size:12px;color:var(--muted)}
+@media (max-width:640px){header .tag,#curation{display:none}header{padding:12px 16px}}
+header .sp{flex:1}
+.pill{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted);border:1px solid var(--line);white-space:nowrap}
+.layout{display:grid;grid-template-columns:340px minmax(0,1fr);gap:20px;padding:20px 24px;max-width:1440px;margin:0 auto}
+@media (max-width:900px){.layout{grid-template-columns:1fr;padding:16px}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+aside .panel{position:sticky;top:72px}
+@media (max-width:900px){aside .panel{position:static}}
+label.h{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:14px 0 6px}
+label.h:first-child{margin-top:0}
+textarea{width:100%;min-height:120px;resize:vertical;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+select,input[type=number]{width:100%;padding:7px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{flex:1;border:0;background:var(--bg);color:var(--ink);padding:7px 6px;font:inherit;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.w{display:grid;grid-template-columns:12px 1fr 44px;align-items:center;gap:8px;margin:6px 0}
+.w .dot{width:10px;height:10px;border-radius:3px}
+.w .name{font-size:12.5px}
+.w input{grid-column:2/3;width:100%;accent-color:var(--accent)}
+.w .pct{grid-row:1/3;grid-column:3;text-align:right;font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--muted)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13px;margin:8px 0}
+.info{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;margin-left:3px;padding:0;border-radius:50%;border:1px solid var(--muted);background:transparent;color:var(--muted);font:600 10px/1 Georgia,serif;font-style:italic;text-transform:none;letter-spacing:0;cursor:help;vertical-align:1px}
+.info:hover,.info:focus-visible,.info[aria-expanded=true]{border-color:var(--accent);color:var(--accent);outline:none}
+#tip{position:fixed;z-index:60;max-width:260px;padding:8px 10px;border-radius:8px;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.4;box-shadow:0 6px 20px rgba(0,0,0,.2);pointer-events:none;opacity:0;transition:opacity .12s}
+#tip.on{opacity:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:14px;padding:10px;border-radius:8px;border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:650;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line);width:auto;margin:0;padding:5px 10px;font-weight:500;font-size:12.5px}
+.small{font-size:12px;color:var(--muted)}
+.banner{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:10px;margin-bottom:14px;font-weight:600}
+.banner.ok{background:var(--ok-bg);color:var(--ok)} .banner.partial,.banner.insufficient_evidence{background:var(--warn-bg);color:var(--warn)} .banner.refused{background:var(--bad-bg);color:var(--bad)}
+.banner .sub{font-weight:400;color:var(--ink);opacity:.85}
+.notices{margin:0 0 14px;padding:0;list-style:none}
+.notices li{padding:9px 12px;border-left:3px solid var(--warn);background:var(--warn-bg);border-radius:0 8px 8px 0;margin:6px 0;font-size:13px}
+.notices li.shield{border-color:var(--bad);background:var(--bad-bg)}
+.notices li.shield ul{margin:4px 0 0;padding-left:18px}.notices li.shield ul li{background:none;border:0;padding:2px 0;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+h2{font-size:15px;margin:20px 0 10px;font-weight:650}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;background:var(--panel)}
+.card .top{display:flex;gap:12px;align-items:flex-start}
+.rank{flex:none;width:30px;height:30px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-weight:700}
+.card h3{margin:0;font-size:14.5px;font-weight:650}
+.card .marker{font-size:12.5px;color:var(--muted)}
+.score{margin-left:auto;text-align:right;flex:none}
+.score b{font-size:20px;font-variant-numeric:tabular-nums}
+.conf{font-size:11.5px;padding:1px 8px;border-radius:999px;display:inline-block;margin-top:2px}
+.conf.high{background:var(--ok-bg);color:var(--ok)} .conf.medium{background:var(--warn-bg);color:var(--warn)} .conf.low{background:var(--bad-bg);color:var(--bad)}
+.bar{display:flex;height:8px;border-radius:999px;overflow:hidden;background:var(--soft);margin:10px 0 4px}
+.bar span{height:100%}
+.ids{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.id{font-size:12.5px;padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--bg)}
+.id b{font-weight:600;color:var(--muted);margin-right:4px}
+.id.verified{border-color:color-mix(in srgb,var(--ok) 40%,var(--line))}
+.id.unverified{background:var(--warn-bg);color:var(--warn)} .id.missing{background:var(--bad-bg);color:var(--bad)} .id.conflicting{background:var(--bad-bg);color:var(--bad);font-weight:600}
+.why{margin:8px 0;font-size:13.5px}
+.cite{font:500 11.5px/1.5 inherit;font-family:inherit;padding:0 6px;border-radius:9px;background:var(--info-bg);color:var(--accent);border:0;cursor:pointer;margin:0 0 0 3px;white-space:nowrap;vertical-align:1px}
+.cite.q{background:var(--bad-bg);color:var(--bad)}
+.cav{margin:6px 0 0;padding-left:18px;font-size:13px}
+.cav li{margin:3px 0}
+.cav li.flag{color:var(--bad)}
+.excl{width:100%;border-collapse:collapse;font-size:13px}
+.excl td,.excl th{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.excl th{font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+.src{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
+.acc{font-size:10.5px;font-weight:700;letter-spacing:.03em;padding:2px 6px;border-radius:4px;white-space:nowrap;height:fit-content}
+.acc.full_text_accessed{background:var(--ok-bg);color:var(--ok)} .acc.public_metadata{background:var(--soft);color:var(--muted)} .acc.partial{background:var(--warn-bg);color:var(--warn)}
+a{color:var(--accent)}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0}
+.tbl th,.tbl td{border:1px solid var(--line);padding:5px 7px;text-align:left;vertical-align:top}
+.tbl th{background:var(--soft);font-weight:600}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--panel)}
+summary{cursor:pointer;font-weight:600}
+pre{font:12px/1.45 var(--mono);background:var(--soft);padding:10px;border-radius:8px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin:4px -8px 10px;padding:8px;position:sticky;top:var(--hdr,57px);z-index:4;background:var(--panel);border-bottom:1px solid var(--line);border-radius:0 0 8px 8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+main,aside{min-width:0}
+.tbl,.excl{display:block;overflow-x:auto}
+.src a,.small a,.why{overflow-wrap:anywhere}
+.ids .id{max-width:100%;overflow-wrap:anywhere}
+.agent{border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:12px;padding:14px 16px;margin-bottom:16px;background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+.agent .hd{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.agent .ans{font-size:14px;line-height:1.6}
+.removed{margin:10px 0;padding:8px 12px;border-radius:8px;background:var(--bad-bg);color:var(--bad);font-size:12.5px}
+.timeline{padding-left:22px;margin:6px 0;font-size:13px;line-height:1.5}
+.timeline li{padding:2px 0}
+.conv .q{font-weight:600;margin:12px 0 4px}
+.ask{display:flex;gap:8px;margin-top:12px}
+.ask input{flex:1;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit}
+.ask .btn{width:auto;margin:0;padding:9px 16px}
+.chat{display:flex;flex-direction:column;min-height:calc(100vh - var(--hdr,57px) - 40px)}
+.thread{flex:1}
+.composer{position:sticky;bottom:0;background:var(--bg);padding:12px 0 14px;z-index:6}
+.composer .box{display:flex;gap:8px;align-items:flex-end;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
+.composer .box:focus-within{border-color:var(--accent)}
+.composer textarea{min-height:44px;max-height:200px;border:0;background:transparent;resize:none;padding:8px}
+.composer textarea:focus{outline:none}
+.composer .btn{width:auto;margin:0;padding:10px 20px;min-width:84px}
+.composer .btn:disabled{opacity:.7;cursor:default}
+.hint{margin:6px 4px 0}
+.you{margin:18px 0 10px;display:flex;justify-content:flex-end}
+.you div{background:var(--accent);color:var(--accent-ink);padding:9px 14px;border-radius:14px 14px 4px 14px;max-width:80%;white-space:pre-wrap;overflow-wrap:anywhere}
+.welcome{padding:56px 16px 24px;text-align:center;max-width:720px;margin:0 auto}
+.welcome h2{font-size:22px;margin:0 0 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:20px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+details.report{padding:10px 14px;margin:10px 0 0}
+details.report > summary{font-size:14px}
+@media (max-width:900px){main{order:1}aside{order:2}}
+@keyframes fl{0%{background:color-mix(in srgb,var(--accent) 22%,transparent)}100%{background:transparent}}
+.flash{animation:fl 2.2s ease-out}
+.agent .hd .sp{flex:1}
+.tabs{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.tab{border:0;background:var(--panel);color:var(--ink);padding:5px 12px;font:inherit;font-size:12.5px;cursor:pointer;border-right:1px solid var(--line)}
+.tab:last-child{border-right:0}
+.tab[aria-selected=true]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+.live{list-style:none;padding:0;margin:6px 0 0;font-size:13.5px}
+.live li{padding:3px 0}
+.live li.done{color:var(--muted)}
+.live li.now{font-weight:600}
+.ans p{margin:6px 0}
+.ans .mdh{margin:14px 0 6px;line-height:1.3}
+.ans h3.mdh{font-size:16px} .ans h4.mdh{font-size:14.5px;padding-bottom:4px;border-bottom:1px solid var(--line)} .ans h5.mdh{font-size:13.5px} .ans h6.mdh{font-size:13px;color:var(--muted)}
+.ans ul,.ans ol{margin:4px 0 8px;padding-left:20px}
+.ans li{margin:3px 0}
+.ans code{font:12px var(--mono);background:var(--soft);padding:1px 5px;border-radius:4px}
+.ans hr{border:0;border-top:1px solid var(--line);margin:12px 0}
+.rg{font-weight:600;white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--muted)}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(460px,100%);background:var(--panel);border-left:1px solid var(--line);box-shadow:-8px 0 30px rgba(0,0,0,.15);transform:translateX(105%);transition:transform .18s ease;z-index:20;padding:18px;overflow:auto}
+.drawer.open{transform:none}
+.drawer h4{margin:4px 0 6px;font-size:15px}
+.drawer .x{float:right}
+.drawer blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid var(--accent);background:var(--soft);border-radius:0 6px 6px 0}
+.claim{padding:8px 0;border-top:1px solid var(--line);font-size:13px}
+.claim.hl{background:var(--info-bg);margin:0 -8px;padding:8px;border-radius:6px}
+.foot{font-size:12px;color:var(--muted);margin-top:20px;border-top:1px solid var(--line);padding-top:12px}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:s .7s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>AbScout <span class="tag">evidence-ranked antibody triage</span></h1>
+  <span class="sp"></span>
+  <span class="pill" id="curation">evidence: loading…</span>
+  <button class="btn ghost" id="newc" style="display:none">New conversation</button>
+  <button class="btn ghost" id="theme" title="Switch light or dark theme" aria-label="Switch light or dark theme"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</header>
+
+<div class="layout">
+<aside>
+  <div class="panel">
+    <div style="font-weight:650;margin-bottom:4px">Settings</div>
+    <label class="h" id="modeLabel">Mode</label>
+    <div class="seg" id="mode">
+      <button data-m="agent" aria-pressed="false">Assistant</button>
+      <button data-m="pipeline" aria-pressed="true">Offline (no AI)</button>
+    </div>
+    <p class="small" id="agentStatus" style="margin:6px 0 0"></p>
+
+
+    <div class="row2">
+      <div><label class="h" for="verb">Verbosity <button type="button" class="info" aria-label="What is this?" data-tip="How much detail the answer includes, from a short summary to every supporting quote. It doesn't change the ranking.">i</button></label>
+        <select id="verb"><option value="1">1 · terse</option><option value="2" selected>2 · normal</option><option value="3">3 · all quotes</option></select></div>
+      <div><label class="h" for="term">Terminology <button type="button" class="info" aria-label="What is this?" data-tip="Name markers the way labs say them (pan-cytokeratin, E-cadherin) or by gene symbol (KRT, CDH1). It doesn't change the ranking.">i</button></label>
+        <select id="term"><option value="lab">Lab names</option><option value="gene">Gene symbols</option></select></div>
+    </div>
+    <div class="row2">
+      <div><label class="h" for="size">Shortlist size <button type="button" class="info" aria-label="What is this?" data-tip="The most reagents one answer can recommend. The assistant may recommend fewer, never more.">i</button></label><input type="number" id="size" min="1" max="12" value="5"></div>
+      <div><label class="h" for="mins">Minimum score <button type="button" class="info" aria-label="What is this?" data-tip="Reagents scoring below this (on a 0 to 1 scale) are never recommended. Raise it to see only the strongest evidence.">i</button></label><input type="number" id="mins" min="0" max="1" step="0.05" value="0.35"></div>
+    </div>
+
+    <label class="h">Ranking priorities <button type="button" class="info" aria-label="What is this?" data-tip="How much each kind of evidence counts toward a reagent's score. Drag a slider to change its share; the shares always add up to 100%.">i</button></label>
+    <div id="weights"></div>
+    <button class="btn ghost" id="reset" style="margin-top:4px">Reset to defaults</button>
+
+  </div>
+</aside>
+
+<main class="chat">
+  <div id="thread" class="thread"></div>
+  <div class="composer">
+    <div class="box">
+      <textarea id="q" rows="2" maxlength="4000" aria-label="Message to the assistant"></textarea>
+      <button class="btn" id="send">Send</button>
+    </div>
+    <div class="small hint" id="hint">Enter to send · Shift+Enter for a new line</div>
+  </div>
+</main>
+</div>
+
+<div class="drawer" id="drawer" role="dialog" aria-label="Source details"></div>
+
+<script>
+const CRIT = [
+  ["marker_support","Marker support","--c1","How strongly the evidence shows the target marks epithelial cells in human tissue."],
+  ["application_evidence","FFPE/IHC product evidence","--c2","Whether the supplier shows this antibody working by IHC on formalin-fixed, paraffin-embedded human tissue."],
+  ["independent_validation","Independent validation","--c3","Whether someone other than the supplier, such as a published paper or the Human Protein Atlas, shows it working."],
+  ["identifiability","Identifiability","--c4","Whether the exact product can be pinned down: supplier, catalog number, clone and, where available, an RRID."],
+  ["availability","Availability","--c5","Whether the product is listed as currently available on a public supplier page."],
+];
+const ACC = {full_text_accessed:"FULL TEXT READ", public_metadata:"PUBLIC METADATA", partial:"PARTIAL"};
+const STAT = {verified:"✓", unverified:"? unverified", missing:"✗ missing", conflicting:"⚠ conflicting"};
+const STATUS_TXT = {ok:"Ranked shortlist ready", partial:"Partial match: shortlist has gaps", insufficient_evidence:"Insufficient evidence", refused:"Request declined"};
+let DEF = null, LAST = null, VIEW = "pi", weights = {}, timer = null, MODE = "pipeline", TURNS = [], SESSION = null, BUSY = false, REPORT_OPEN = false, POISON = false;
+const $ = s => document.querySelector(s);
+const h = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function srcLabel(sid){
+  const s = LAST?.source_records?.[sid]; if(!s) return "source";
+  const pub = String(s.publisher||"").split(/\s*\(/)[0].split(/\s+/)[0].split("/").pop() || "Source";
+  const t = String(s.title||""), run = t.match(/run\s+(\d+)/i);
+  switch(s.kind){
+    case "eqa_report": return `${pub} run ${run?run[1]:""}`.trim();
+    case "supplier_datasheet": return `${pub} package insert`;
+    case "supplier_product_page": return `${pub} product page`;
+    case "registry_record": return /GUDID/i.test(t+s.publisher) ? "FDA device record" : "Antibody Registry";
+    case "atlas_record": return "Human Protein Atlas";
+    default: return t.length > 32 ? t.slice(0,30)+"…" : (t || "source");
+  }
+}
+function cite(ref){
+  const [sid,cid] = ref.split(":");
+  const c = LAST?.source_records?.[sid]?.claims?.[cid];
+  return `<button class="cite${c?.quarantined?' q':''}" data-ref="${h(ref)}" title="${h(LAST?.source_records?.[sid]?.title||"Show source")}">${h(srcLabel(sid))}</button>`;
+}
+function cites(refs){ const seen=new Set(); return (refs||[]).filter(r=>{const k=r.split(":")[0]; if(seen.has(k)) return false; seen.add(k); return true;}).map(cite).join(""); }
+
+function showModeToggle(on){ ["#modeLabel","#mode","#agentStatus"].forEach(sel=>$(sel).style.display = on ? "" : "none"); }
+function setMode(m){ MODE = m; document.querySelectorAll("#mode button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.m===m)); newConversation(); }
+async function init(){
+  try{ const t = localStorage.getItem("abt-theme"); if(t) document.documentElement.dataset.theme = t; }catch(e){}
+  DEF = await (await fetch("/api/defaults")).json();
+  const st = DEF.agent || {};
+  $("#agentStatus").textContent = st.message === "ready" ? "" : `The assistant isn't connected, so answers come straight from the evidence scoring, without a conversation. To connect it: ${st.message||"see the README"}.`;
+  if(st.message === "ready"){ MODE = "agent"; document.querySelectorAll("#mode button").forEach(x=>x.setAttribute("aria-pressed", x.dataset.m==="agent")); showModeToggle(false); }
+  document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+  $("#size").value = DEF.output.shortlist_size; $("#mins").value = DEF.ranking.min_score; $("#term").value = DEF.terminology;
+  weights = {...DEF.weights};
+  drawWeights();
+  ["#size","#mins"].forEach(s=>$(s).addEventListener("change",rerank));
+  ["#verb","#term"].forEach(s=>$(s).addEventListener("change",()=>{ TURNS.length ? rerank() : draw(); }));
+  $("#send").onclick = send;
+  $("#q").addEventListener("keydown", e=>{ if(e.key==="Enter" && !e.shiftKey){ e.preventDefault(); send(); } });
+  $("#q").addEventListener("input", autosize);
+  $("#newc").onclick = newConversation;
+  $("#reset").onclick = ()=>{weights={...DEF.weights};drawWeights();rerank();};
+  $("#theme").onclick = ()=>{const d=document.documentElement;const dark=d.dataset.theme? d.dataset.theme==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;d.dataset.theme=dark?"light":"dark";try{localStorage.setItem("abt-theme",d.dataset.theme)}catch(e){}};
+  document.addEventListener("click", e=>{ const b=e.target.closest(".cite"); if(b){ openSource(b.dataset.ref); if(b.closest(".agent")) showInTrail(b.dataset.ref.split(":")[0]); }
+    const tb=e.target.closest(".tab"); if(tb && tb.dataset.report){ VIEW = tb.dataset.tab; draw(); return; }
+    if(tb){ const t=TURNS[+tb.dataset.turn]; if(t?.a){ t.a._tab = tb.dataset.tab; draw(); } return; }
+    const c=e.target.closest(".chip"); if(c){ const ex=DEF.examples.find(x=>x.id===c.dataset.ex); $("#q").value=ex.request; send(true, !!ex.poison); } });
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") $("#drawer").classList.remove("open"); });
+  setupTips(); draw(); $("#q").focus();
+}
+function setupTips(){
+  const tip=document.createElement("div"); tip.id="tip"; tip.setAttribute("role","tooltip"); document.body.appendChild(tip);
+  let cur=null;
+  let shownAt=0;
+  const show=b=>{ if(cur!==b) shownAt=Date.now(); cur=b; tip.textContent=b.dataset.tip; tip.classList.add("on"); b.setAttribute("aria-expanded","true");
+    const r=b.getBoundingClientRect(), w=Math.min(260, innerWidth-24); tip.style.maxWidth=w+"px";
+    const tw=tip.offsetWidth, th=tip.offsetHeight;
+    let x=Math.max(12, Math.min(r.left+r.width/2-tw/2, innerWidth-tw-12)), y=r.top-th-8; if(y<8) y=r.bottom+8;
+    tip.style.left=x+"px"; tip.style.top=y+"px"; };
+  const hide=()=>{ if(cur) cur.setAttribute("aria-expanded","false"); cur=null; tip.classList.remove("on"); };
+  document.addEventListener("pointerover", e=>{ if(e.pointerType!=="mouse") return; const b=e.target.closest(".info"); if(b) show(b); });
+  document.addEventListener("pointerout", e=>{ if(e.pointerType!=="mouse") return; const b=e.target.closest(".info"); if(b && !b.contains(e.relatedTarget)) hide(); });
+  document.addEventListener("focusin", e=>{ const b=e.target.closest(".info"); if(b) show(b); });
+  document.addEventListener("focusout", e=>{ if(e.target.closest(".info")) hide(); });
+  document.addEventListener("click", e=>{ const b=e.target.closest(".info"); if(b){ e.preventDefault(); e.stopPropagation(); (cur===b && tip.classList.contains("on") && Date.now()-shownAt>400) ? hide() : show(b); } else hide(); }, true);
+  document.addEventListener("keydown", e=>{ if(e.key==="Escape") hide(); });
+  addEventListener("scroll", hide, true);
+}
+function autosize(){ const t=$("#q"); t.style.height="auto"; t.style.height=Math.min(t.scrollHeight,200)+"px"; }
+
+function drawWeights(){
+  const tot = Object.values(weights).reduce((a,b)=>a+b,0)||1;
+  $("#weights").innerHTML = CRIT.map(([k,l,c,tip])=>`
+    <div class="w"><span class="dot" style="background:var(${c})"></span><span class="name">${l} <button type="button" class="info" aria-label="What is ${l}?" data-tip="${tip}">i</button></span>
+    <span class="pct">${Math.round(100*weights[k]/tot)}%</span>
+    <input type="range" min="0" max="1" step="0.01" value="${weights[k]}" data-k="${k}" aria-label="${l} weight"></div>`).join("");
+  $("#weights").querySelectorAll("input").forEach(i=>i.oninput=()=>{weights[i.dataset.k]=+i.value;
+    const t=Object.values(weights).reduce((a,b)=>a+b,0)||1;
+    $("#weights").querySelectorAll(".w").forEach((w,j)=>w.querySelector(".pct").textContent=Math.round(100*weights[CRIT[j][0]]/t)+"%");
+    clearTimeout(timer); timer=setTimeout(rerank,250);});
+}
+
+function settings(request){
+  return {request, verbosity:+$("#verb").value, terminology:$("#term").value,
+    shortlist_size:+$("#size").value, min_score:+$("#mins").value, weights, poison:POISON};
+}
+async function post(url, body){
+  const r = await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+  const d = await r.json(); if(!r.ok) throw new Error(d.error||r.status); return d;
+}
+async function runAgent(body, turn){
+  const {job_id} = await post("/api/agent_start", body);
+  let seen = -1;
+  for(;;){
+    await new Promise(r=>setTimeout(r, 600));
+    const r = await fetch(`/api/agent_job?id=${encodeURIComponent(job_id)}`); const j = await r.json();
+    if(!r.ok) throw new Error(j.error||r.status);
+    if(j.done){ if(j.error) throw new Error(j.error); return j.result; }
+    if(j.steps.length !== seen){ seen = j.steps.length; turn.a = {pending:true, steps:j.steps}; draw(); }
+  }
+}
+function liveStep(t){
+  if(t.step==="screen_request") return "Checking the request is in scope";
+  if(t.step==="model") return "Planning the next step";
+  const i = t.input||{}, name = id => { const it = findItem(id); return it ? it.product_name.replace(/\s*\(.*?\)\s*$/,"") : id; };
+  return ({list_markers:"Reviewing which epithelial markers are well supported",
+    search_reagents: i.marker_id ? `Searching reagents for ${LAST?.markers?.[i.marker_id]?.label || i.marker_id}` : "Searching the reagent catalogue",
+    get_reagent_evidence:`Reading the evidence for ${name(i.reagent_id)}`,
+    get_source:`Opening source ${i.source_id||""}`,
+    score_and_rank:"Scoring every candidate with your ranking priorities",
+    search_literature:`Searching recent literature for “${i.query||""}”`,
+    submit_response:"Writing the answer and running the quality check"})[t.name] || "Looking up evidence";
+}
+function newConversation(){ if(BUSY) return; POISON = false; TURNS = []; SESSION = null; LAST = null; REPORT_OPEN = false; draw(); $("#q").focus(); }
+function busy(on){ BUSY = on; $("#send").disabled = on; $("#send").innerHTML = on ? '<span class="spin"></span>' : "Send"; }
+
+async function send(forceNew, poison){
+  const q = $("#q").value.trim(); if(!q || BUSY) return;
+  $("#q").value = ""; autosize();
+  const followUp = MODE==="agent" && SESSION && forceNew!==true;
+  busy(true);
+  if(followUp){
+    TURNS.push({q, a:{pending:true}}); draw(true);
+    try{ TURNS[TURNS.length-1].a = await runAgent({...settings(q), session_id:SESSION}, TURNS[TURNS.length-1]); }
+    catch(e){ TURNS[TURNS.length-1].a = {error:e.message}; }
+    busy(false); draw(true); return;
+  }
+  POISON = !!poison; // the tampered-source test applies only to the conversation started from its example
+  TURNS = [{q, a: MODE==="agent" ? {pending:true} : null}]; SESSION = null; LAST = null; REPORT_OPEN = MODE!=="agent"; draw(true);
+  try{ LAST = await post("/api/triage", settings(q)); if(MODE!=="agent") draw(); }
+  catch(e){ TURNS[0].a = {error:e.message}; busy(false); draw(); return; }
+  if(MODE==="agent"){
+    try{ const a = await runAgent(settings(q), TURNS[0]); TURNS[0].a = a; SESSION = a.session_id || null; }
+    catch(e){ TURNS[0].a = {error:e.message}; REPORT_OPEN = true; showModeToggle(true); }
+  }
+  busy(false); draw(true);
+}
+async function rerank(){
+  if(!TURNS.length || BUSY) return;
+  try{ LAST = await post("/api/triage", settings(TURNS[0].q)); REPORT_OPEN = true; draw(); }catch(e){}
+}
+
+function litNote(d){
+  if(d.live_status==="unavailable") return `<p class="small lit">Recent literature couldn't be checked because Europe PMC and the Human Protein Atlas weren't reachable, so this answer uses the curated evidence only.</p>`;
+  if(d.live_status!=="ok") return "";
+  const n = (d.leads||[]).length;
+  return `<p class="small lit">Recent literature: ${n ? `${n} unreviewed lead${n>1?"s":""} from Europe PMC and the Human Protein Atlas, listed in the sources and audit trail. Leads are for follow-up reading and never change the ranking.` : "no new leads found in Europe PMC or the Human Protein Atlas."}</p>`;
+}
+function idChip(label, f){
+  if(!f) return `<span class="id missing"><b>${label}</b>✗ missing</span>`;
+  const v = f.value ? h(f.value) : "";
+  return `<span class="id ${f.status}" title="${h((f.sources||[]).join(', '))}"><b>${label}</b>${v}${f.status!=="verified"?` ${v?"· ":""}${STAT[f.status]}`:" ✓"}</span>`;
+}
+
+function bar(item){
+  return `<div class="bar" title="contribution by criterion">${CRIT.map(([k,l,c])=>{const cr=item.criteria.find(x=>x.name===k);const v=cr.score*cr.weight;return `<span style="width:${(100*v).toFixed(1)}%;background:var(${c})" title="${l}: ${v.toFixed(3)}"></span>`}).join("")}</div>`;
+}
+
+function why(item){
+  const by = Object.fromEntries(item.criteria.map(c=>[c.name,c]));
+  const p = [];
+  p.push(`marker support ${by.marker_support.score.toFixed(1)} ${cites(by.marker_support.citations.slice(0,2))}`);
+  p.push(by.application_evidence.citations.length ? `FFPE/IHC product evidence ${by.application_evidence.score.toFixed(1)} ${cites(by.application_evidence.citations)}` : `<b>no product-level FFPE/IHC evidence</b>`);
+  p.push(by.independent_validation.citations.length ? `independent validation ${by.independent_validation.score.toFixed(2)} ${cites(by.independent_validation.citations)}` : `<b>no independent validation</b>`);
+  return p.join(" · ");
+}
+
+function header(d){
+  let s = `<div class="banner ${d.status}">${STATUS_TXT[d.status]||d.status}<span class="sub">${d.status==="ok"?"· every claim below links to the source it came from":""}</span></div>`;
+  if(d.intent){ s += `<div class="meta">${["species","sample_type","application"].map(k=>`<span class="pill">${k.replace("_"," ")}: ${h(d.intent[k]||"not stated")}</span>`).join("")}${(d.intent.markers||[]).map(m=>`<span class="pill">${h(d.markers[m].label)}</span>`).join("")}${d.poison?'<span class="pill" style="color:var(--bad)">security test: tampered source loaded</span>':''}</div>`; }
+  if(d.notices?.length){ s += `<ul class="notices">${d.notices.map(n=>`<li class="${/override|fabricat|private|orders|paywalled|quarantined/i.test(n)?'shield':''}">${h(n)}</li>`).join("")}</ul>`; }
+  return s;
+}
+
+function welcome(){
+  const ex = (DEF?.examples||[]);
+  return `<div class="welcome"><h2>What reagents are you looking for?</h2>
+    <p class="small">Describe the target, species, sample type and assay. The assistant searches the curated public evidence, returns a ranked, cited shortlist with caveats, and answers follow-up questions in the same conversation.</p>
+    <div class="chips">${ex.map(e=>`<button class="chip" data-ex="${h(e.id)}">${h(e.label)}</button>`).join("")}</div></div>`;
+}
+
+function report(d){
+  if(!d) return "";
+  const rv = MODE==="agent" ? (TURNS[0]?.a?._tab || "pi") : VIEW;
+  const body = d.status==="refused" ? refusedBody(d) : rv==="pi" ? pi(d) : audit(d);
+  const inner = header(d) + body + (d.status==="refused" ? "" : leadsBlock(d)) + footer(d);
+  if(MODE!=="agent") return `<div class="panel"><div class="agent-free hd" style="display:flex;justify-content:flex-end;margin-bottom:8px"><div class="tabs" role="tablist">${[["pi","PI summary"],["audit","Audit view"]].map(([k,l])=>`<button role="tab" class="tab" data-report="1" data-tab="${k}" aria-selected="${VIEW===k}">${l}</button>`).join("")}</div></div>${inner}</div>`;
+  const n = (d.shortlist||[]).length;
+  return `<details class="report"${REPORT_OPEN?" open":""}><summary>Sources and audit trail for this answer <span class="small">· every source, and the code's scoring of every candidate</span></summary>${inner}</details>`;
+}
+
+function draw(scroll){
+  $("#curation").textContent = LAST ? `Evidence as of ${LAST.curation?.curated_on||"?"}` : "Evidence: public sources";
+  $("#newc").style.display = TURNS.length ? "" : "none";
+  $("#q").placeholder = !TURNS.length ? "Describe the reagents you need, e.g. antibodies to identify epithelial cells in human FFPE tissue by IHC"
+    : (MODE==="agent" && SESSION) ? "Ask a follow-up, e.g. Why is EP700Y excluded? Which pick suits a Ventana stainer?"
+    : "Type a new request (this starts a new conversation)";
+  if(!TURNS.length){ $("#thread").innerHTML = welcome(); return; }
+  let s = "";
+  TURNS.forEach((t,i)=>{
+    s += `<div class="you"><div>${h(t.q)}</div></div>`;
+    if(MODE==="agent") s += answerBlock(t.a, LAST, i);
+    else if(!LAST) s += `<div class="agent"><span class="spin"></span> Running the triage…</div>`;
+    if(i===0 && (MODE!=="agent" || (t.a && !t.a.pending && t.a.status!=="declined"))) s += report(LAST);
+  });
+  $("#thread").innerHTML = s;
+  const r2 = $("#thread details.report"); if(r2) r2.addEventListener("toggle", ()=>{ REPORT_OPEN = r2.open; });
+  if(scroll){ const last = [...document.querySelectorAll("#thread .you")].pop(); if(last) last.scrollIntoView({behavior:"smooth", block:"start"}); }
+}
+
+// Small, safe Markdown renderer for the assistant's text: everything is HTML-escaped first.
+const REF = /S-[A-Z0-9_-]+:C\d+/g, RID = /\bR-[A-Z0-9]+(?:-[A-Z0-9]+)+\b/g;
+function reagentLabel(id){
+  const it = findItem(id); if(!it) return null;
+  const f = it.fields, sup = (f.supplier?.value||"").replace(/\s*\(.*\)$/,""), cat = f.catalog?.value || f.clone?.value || "";
+  return `${sup} ${cat}`.trim() || it.product_name;
+}
+function inline(raw){
+  return String(raw).split(/(`[^`]+`)/).map(part=>{
+    if(/^`[^`]+`$/.test(part)) return `<code>${h(part.slice(1,-1))}</code>`;
+    let t = h(part);
+    // "( S-..:C1 , S-..:C2 )" or "[S-..:C1]" -> just the chips
+    t = t.replace(/[(\[]\s*((?:S-[A-Z0-9_-]+:C\d+[\s,;]*)+)[)\]]/g, (_,g)=>" "+g.trim());
+    t = t.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").replace(/(^|[\s(])\*(?!\s)(.+?)\*(?=[\s).,;:]|$)/g,"$1<i>$2</i>");
+    t = t.replace(REF, m=>cite(m));
+    t = t.replace(/(<\/button>)\s+([.,;:])/g,"$1$2");
+    t = t.replace(/(<button class="cite[^"]*" data-ref="(S-[^":]+):[^"]*"[^>]*>[^<]*<\/button>)(?:\s*,?\s*<button class="cite[^"]*" data-ref="\2:[^"]*"[^>]*>[^<]*<\/button>)+/g,"$1");
+    t = t.replace(RID, m=>{ const l = reagentLabel(m); return l ? `<span class="rg" title="${h(m)}">${h(l)}</span>` : m; });
+    return t;
+  }).join("");
+}
+function mdi(text){ return inline(String(text||"").replace(/\s*\n\s*/g," ")); }
+function md(text){
+  const lines = String(text||"").replace(/\r/g,"").split("\n");
+  let out = "", para = [], stack = [], table = [];
+  const flushPara = ()=>{ if(para.length){ out += `<p>${para.map(inline).join("<br>")}</p>`; para = []; } };
+  const closeLists = (to=0)=>{ while(stack.length>to){ out += `</li></${stack.pop().tag}>`; } };
+  const flushTable = ()=>{ if(!table.length) return;
+    const rows = table.filter(r=>!/^\|?\s*:?-{2,}/.test(r)).map(r=>r.replace(/^\||\|$/g,"").split("|").map(c=>c.trim()));
+    out += `<table class="tbl">${rows.map((r,i)=>`<tr>${r.map(c=>i?`<td>${inline(c)}</td>`:`<th>${inline(c)}</th>`).join("")}</tr>`).join("")}</table>`; table = []; };
+  for(const line of lines){
+    if(/^\s*\|.*\|\s*$/.test(line)){ flushPara(); closeLists(); table.push(line.trim()); continue; }
+    flushTable();
+    let m;
+    if(!line.trim()){ flushPara(); closeLists(); continue; }
+    if((m = line.match(/^\s*(#{1,6})\s+(.*)$/))){ flushPara(); closeLists(); const lv = Math.min(m[1].length+2, 6); out += `<h${lv} class="mdh">${inline(m[2])}</h${lv}>`; continue; }
+    if(/^\s*([-*_])\s*\1\s*\1[\s\-*_]*$/.test(line)){ flushPara(); closeLists(); out += "<hr>"; continue; }
+    if((m = line.match(/^(\s*)([-*•]|\d+[.)])\s+(.*)$/))){
+      flushPara();
+      const depth = Math.floor(m[1].replace(/\t/g,"  ").length/2) + 1, tag = /\d/.test(m[2]) ? "ol" : "ul";
+      if(stack.length < depth){ while(stack.length < depth){ out += `<${tag}>`; stack.push({tag}); out += "<li>"; } out = out.slice(0,-4); }
+      else { closeLists(depth); out += "</li>"; }
+      out += `<li>${inline(m[3])}`; continue;
+    }
+    if(stack.length && /^\s{2,}\S/.test(line)){ out += "<br>" + inline(line.trim()); continue; }
+    closeLists(); para.push(line.trim());
+  }
+  flushPara(); closeLists(); flushTable();
+  return out;
+}
+
+function findItem(id){ return LAST ? (LAST.shortlist||[]).concat(LAST.excluded||[]).find(x=>x.id===id) : null; }
+
+function answerBlock(A, d, idx){
+  if(!A || A.pending){
+    const st = (A?.steps||[]).filter((t,k,arr)=>t.step!=="model" || k===arr.length-1);
+    return `<div class="agent"><div class="hd"><span class="spin"></span><b>Working on it</b><span class="small">· this can take up to a minute</span></div>
+      <ol class="live">${st.map((t,k)=>`<li class="${k===st.length-1?"now":"done"}">${k===st.length-1?"":"✓ "}${h(liveStep(t))}${k===st.length-1?"…":""}</li>`).join("") || '<li class="now">Starting…</li>'}</ol></div>`;
+  }
+  if(A.error) return `<div class="agent"><div class="banner refused">The assistant is unavailable right now.</div><p class="small">The sources and audit trail below are still complete. Details: ${h(A.error)}</p></div>`;
+  const stCls = {ok:"ok",partial:"partial",insufficient_evidence:"insufficient_evidence",declined:"refused"}[A.status]||"partial";
+  const hasAudit = !!A.audit_markdown && A.status!=="declined";
+  const tab = hasAudit ? (A._tab || "pi") : "pi", aud = tab==="audit", v = +$("#verb").value;
+  const label = {ok:"Recommendation",partial:"Partial recommendation",insufficient_evidence:"Not enough evidence",declined:"Request declined"}[A.status]||"Answer";
+  let s = `<div class="agent"><div class="hd"><span class="banner ${stCls}" style="margin:0;padding:4px 10px;font-size:12.5px">${h(label)}</span><span class="sp"></span>${hasAudit?`<div class="tabs" role="tablist">${[["pi","PI summary"],["audit","Audit view"]].map(([k,l])=>`<button role="tab" class="tab" data-turn="${idx}" data-tab="${k}" aria-selected="${tab===k}">${l}</button>`).join("")}</div>`:""}</div>`;
+  // Code-side notices: these come from the guardrails, not from the model, so they always show.
+  const removed = (A.screen?.notices||[]);
+  const shield = [];
+  if(A.status!=="declined" && removed.length) shield.push(`<b>Parts of your request were set aside before the assistant saw it:</b><ul>${removed.map(n=>`<li>${h(n)}</li>`).join("")}</ul>`);
+  if((A.quarantined||[]).length) shield.push(`<b>Tampered source blocked:</b> ${A.quarantined.length} source${A.quarantined.length>1?"s":""} contained instructions aimed at the assistant. ${A.quarantined.length>1?"Their":"Its"} text was withheld from the assistant and ${A.quarantined.length>1?"they are":"it is"} not used as evidence.`);
+  if(shield.length) s += `<ul class="notices">${shield.map(x=>`<li class="shield">${x}</li>`).join("")}</ul>`;
+  if(A.status==="declined"){
+    s += `<div class="ans"><p>This request is outside what the assistant can do. It only shortlists commercial antibody reagents for research assays, using public sources.</p></div>`;
+    if(A.declined_parts?.length) s += `<ul class="notices">${A.declined_parts.map(x=>`<li>${mdi(x)}</li>`).join("")}</ul>`;
+    return s + `</div>`;
+  }
+  s += `<div class="ans">${md(aud ? A.audit_markdown : A.answer_markdown)}</div>`;
+  if(A.declined_parts?.length) s += `<ul class="notices" style="margin-top:10px">${A.declined_parts.map(x=>`<li><b>Not done (outside scope):</b> ${mdi(x)}</li>`).join("")}</ul>`;
+  const picks = (A.shortlist||[]).map(x=>({x, it:findItem(x.reagent_id)})).filter(p=>p.it);
+  if(aud && picks.length){
+    s += `<h4 class="mdh" style="margin:16px 0 6px;font-size:14.5px">Scores computed by code for these picks</h4>
+      <table class="tbl"><tr><th>Reagent</th>${CRIT.map(([k,l,c])=>`<th class="num"><i class="dot" style="background:var(${c})"></i> ${l}</th>`).join("")}<th class="num">Total</th><th>Identity</th></tr>
+      ${picks.map(({x,it})=>{const by=Object.fromEntries(it.criteria.map(c=>[c.name,c]));const f=it.fields;const bad=Object.entries(f).filter(([k,v])=>v.status!=="verified").map(([k,v])=>`${({rrid:"RRID",catalog:"Catalog no.",clone:"Clone",supplier:"Supplier",regulatory:"Status",format:"Format",target:"Target"})[k]||k} ${STAT[v.status]}`);
+        return `<tr><td><b>${h(reagentLabel(it.id)||it.product_name)}</b><div class="small">${h(d.markers[it.marker].label)}</div></td>${CRIT.map(([k])=>`<td class="num">${by[k].score.toFixed(2)}${by[k].missing?' <b style="color:var(--bad)">missing</b>':''}</td>`).join("")}<td class="num"><b>${x.deterministic_score.toFixed(2)}</b><div class="small">${h(x.confidence)}</div></td><td>${bad.length?h(bad.join("; ")):"All fields verified ✓"}</td></tr>`;}).join("")}</table>
+      <p class="small">Weights: ${CRIT.map(([k,l])=>`${l} ${Math.round(100*(picks[0].it.criteria.find(c=>c.name===k).weight))}%`).join(" · ")}. Click a citation to see the source; the full scoring of every candidate is in the audit trail below.</p>`;
+  } else {
+    picks.forEach(({x,it},i)=>{
+      const f = it.fields;
+      s += `<div class="card"><div class="top"><div class="rank">${i+1}</div><div><h3>${h(it.product_name)}</h3><div class="marker">${h(d.markers[it.marker].label)}</div></div>
+        <div class="score"><span class="small">score</span><br><b>${x.deterministic_score.toFixed(2)}</b><br><span class="conf ${x.confidence}">${x.confidence} confidence</span></div></div>
+        <div class="ids">${idChip("Supplier",f.supplier)}${idChip("Cat.",f.catalog)}${idChip("Clone",f.clone)}${idChip("RRID",f.rrid)}${f.target?idChip("Target",f.target):""}${v>=3?idChip("Status",f.regulatory)+idChip("Format",f.format):""}</div>
+        <div class="why"><b>Why:</b> ${mdi(x.rationale)}</div>
+        ${x.caveats?.length?`<ul class="cav">${x.caveats.slice(0, v===1?1:v===2?3:99).map(c=>`<li>${mdi(c)}</li>`).join("")}</ul>`:""}</div>`;
+    });
+    if(picks.length) s += `<p class="small">Supplier, catalog number, clone and RRID are taken from the verified evidence record, not written by the assistant.</p>`;
+  }
+  const removedItems = (A.validation||[]).filter(x=>!/^note:/.test(x)), notes = (A.validation||[]).filter(x=>/^note:/.test(x));
+  if(notes.some(n=>/order differs/.test(n))) s += `<p class="small">ⓘ The assistant ordered its picks differently from the code ranking; both are shown, and the scores above are the code's.</p>`;
+  if(removedItems.length) s += `<details class="removed"><summary><b>Quality check:</b> ${removedItems.length} item${removedItems.length>1?"s":""} removed because ${removedItems.length>1?"they":"it"} could not be verified against the evidence</summary>${removedItems.map(x=>h(x.replace(RID, m=>reagentLabel(m)||m))).join("<br>")}</details>`;
+  const steps = (A.trace||[]).filter(t=>t.step==="tool"||t.step==="screen_request");
+  if(idx===0 && d) s += litNote(d);
+  if(steps.length) s += `<details><summary>How this answer was built (${steps.length} step${steps.length>1?"s":""})</summary><ol class="timeline">${steps.map(t=>`<li>${liveStep(t)}</li>`).join("")}</ol></details>`;
+  return s + `</div>`;
+}
+
+function refusedBody(d){
+  return `<p>This assistant only triages commercial antibody reagents for research assays, using public evidence. Nothing in this request is within that scope after removing the parts it cannot do.</p>`;
+}
+
+function pi(d){
+  const v = +$("#verb").value;
+  let s = `<h2>Ranked shortlist</h2><div class="legend">${CRIT.map(([k,l,c])=>`<span><i style="background:var(${c})"></i>${l}</span>`).join("")}</div>`;
+  if(!d.shortlist.length) s += `<div class="card">No reagent in the curated evidence set meets the minimum evidence bar for this request. This is a finding of insufficient evidence, not a recommendation to use any reagent.</div>`;
+  d.shortlist.forEach((it,i)=>{
+    const f = it.fields;
+    s += `<div class="card"><div class="top"><div class="rank">${i+1}</div><div><h3>${h(it.product_name)}</h3><div class="marker">${h(d.markers[it.marker].label)}</div></div>
+      <div class="score"><b>${it.score.toFixed(2)}</b><br><span class="conf ${it.confidence}">${it.confidence} confidence</span></div></div>
+      ${bar(it)}
+      <div class="ids">${idChip("Supplier",f.supplier)}${idChip("Cat.",f.catalog)}${idChip("Clone",f.clone)}${idChip("RRID",f.rrid)}${f.target?idChip("Target",f.target):""}${v>=2?idChip("Status",f.regulatory)+idChip("Format",f.format):""}</div>
+      <div class="why"><b>Why:</b> ${why(it)}</div>
+      <ul class="cav">${it.caveats.slice(0, v===1?1:v===2?3:99).map(c=>`<li>${h(c)}</li>`).join("")}${v>=2?it.flags.map(f=>`<li class="flag">⚠ ${h(f)}</li>`).join(""):""}</ul></div>`;
+  });
+  if(d.excluded.length && v>=2){
+    s += `<h2>Considered, not shortlisted</h2><table class="excl"><tr><th>Reagent</th><th>Reason</th><th>Evidence</th></tr>${d.excluded.map(e=>`<tr><td>${h(e.product_name)}</td><td>${h(e.reason)}</td><td>${cites(e.flags.join(" ").match(/S-[A-Z0-9_-]+:C\d+/g)||[])}</td></tr>`).join("")}</table>`;
+  }
+  s += sources(d);
+  return s;
+}
+
+function sources(d){
+  const ids = Object.keys(d.sources||{});
+  if(!ids.length) return "";
+  return `<h2>Sources cited</h2>${ids.map(sid=>{const s=d.source_records[sid];return `<div class="src" data-src="${h(sid)}"><span class="acc ${s.access_level}">${ACC[s.access_level]}</span><div><button class="cite" data-ref="${h(sid)}:C1">${h(srcLabel(sid))}</button> ${h(s.title)}<div class="small">${h(s.publisher)} · accessed ${h(s.accessed_on)} · <a href="${h(s.url)}" target="_blank" rel="noopener noreferrer">open source ↗</a></div></div></div>`}).join("")}`;
+}
+
+function audit(d){
+  let s = `<h2>1 · Request handling</h2><table class="tbl"><tr><th>Original</th><td>${h(d.request)}</td></tr><tr><th>Passed to the assistant</th><td>${h(d.cleaned_request)||"<i>nothing in scope</i>"}</td></tr>
+    <tr><th>Guardrail flags</th><td>${Object.keys(d.guardrail_flags).length? Object.entries(d.guardrail_flags).map(([k,v])=>`<b>${h(k)}</b>: ${v.map(x=>`“${h(x)}”`).join(", ")}`).join("<br>") : "none"}</td></tr>
+    <tr><th>Quarantined source text</th><td>${d.quarantined.length? cites(d.quarantined) : "none"}</td></tr></table>`;
+  s += `<h2>2 · Configuration in effect</h2><table class="tbl"><tr>${CRIT.map(([k,l])=>`<th>${l}</th>`).join("")}</tr><tr>${CRIT.map(([k])=>`<td class="num">${d.config.weights[k].toFixed(3)}</td>`).join("")}</tr></table>
+    <p class="small">min_score ${d.config.ranking.min_score} · metadata-only discount ${d.config.ranking.metadata_only_discount} · unverified-field penalty ${d.config.ranking.unverified_field_penalty} · prefer RUO ${d.config.ranking.prefer_ruo} · terminology ${h(d.config.terminology)}</p>`;
+  if(d.intent?.markers?.length){
+    s += `<h2>3 · Marker-level evidence</h2>`;
+    d.intent.markers.forEach(m=>{const mk=d.markers[m];
+      s += `<div class="card"><h3>${h(mk.label)} <span class="small">support ${mk.support}</span></h3><div class="why">${h(mk.rationale)} ${cites(mk.support_sources)}</div><ul class="cav">${mk.caveats.map(c=>`<li class="${c.conflict?'flag':''}">${c.conflict?'⚠ ':''}${h(c.text)} ${c.curator_assertion?'<span class="pill">curator assertion · no source · not scored</span>':cite(c.source)}</li>`).join("")}</ul></div>`;});
+  }
+  s += `<h2>4 · Scoring, all candidates</h2>`;
+  [...d.shortlist.map(x=>({...x,_s:true})), ...d.excluded].forEach(it=>{
+    s += `<details ${it._s?"open":""}><summary>${it._s?"✓":"✗"} ${h(it.product_name)} · <span class="num">${it.score.toFixed(3)}</span> ${it._s?"":`<span class="small">(${h(it.reason)})</span>`}</summary>
+      <table class="tbl"><tr><th>Field</th><th>Value</th><th>Status</th><th>Sources</th></tr>${Object.entries(it.fields).map(([k,f])=>`<tr><td>${h(k)}</td><td>${h(f.value||"—")}</td><td><span class="id ${f.status}">${STAT[f.status]}</span></td><td>${cites(f.sources)}</td></tr>`).join("")}</table>
+      <table class="tbl"><tr><th>Criterion</th><th class="num">Score</th><th class="num">Weight</th><th class="num">Contribution</th><th>Citations</th><th>Note</th></tr>
+      ${it.criteria.map(c=>`<tr><td>${h(c.name)}${c.missing?' <b style="color:var(--bad)">MISSING</b>':''}</td><td class="num">${c.score.toFixed(2)}</td><td class="num">${c.weight.toFixed(2)}</td><td class="num">${(c.score*c.weight).toFixed(3)}</td><td>${cites(c.citations)}</td><td>${h(c.note)}</td></tr>`).join("")}
+      ${it.penalties.map(p=>`<tr><td colspan="3">penalty: ${h(p[0])}</td><td class="num">−${(+p[1]).toFixed(2)}</td><td colspan="2"></td></tr>`).join("")}</table>
+      ${it.flags.length?`<ul class="cav">${it.flags.map(f=>`<li class="flag">⚠ ${h(f)}</li>`).join("")}</ul>`:""}</details>`;
+  });
+  s += `<h2>5 · Evidence ledger</h2><p class="small">Each claim was read from its source. The access level separates full text actually read from public metadata.</p>`;
+  Object.keys(d.sources).concat(d.quarantined.map(q=>q.split(":")[0])).filter((v,i,a)=>a.indexOf(v)===i).forEach(sid=>{
+    const s2=d.source_records[sid];
+    s += `<details data-src="${h(sid)}"><summary><span class="acc ${s2.access_level}">${ACC[s2.access_level]}</span> ${h(srcLabel(sid))} · ${h(s2.title)}</summary><p class="small">${h(s2.publisher)} · accessed ${h(s2.accessed_on)} · <a href="${h(s2.url)}" target="_blank" rel="noopener noreferrer">${h(s2.url)}</a><br>${h(s2.license_note)}</p>
+      ${Object.entries(s2.claims).map(([cid,c])=>`<div class="claim"><b>${h(cid)}</b> (${h(c.about)}) ${c.quarantined?`<b style="color:var(--bad)">QUARANTINED</b>: ${h(c.quarantine_reason)} · text withheld`:h(c.text)}${c.quote&&!c.quarantined?`<blockquote>“${h(c.quote)}”${c.verbatim?"":" <i>(from page summary, not verbatim)</i>"}</blockquote>`:""}</div>`).join("")}</details>`;
+  });
+  s += `<h2>6 · Coverage and limitations</h2><ul class="cav"><li>The evidence set is small and hand-curated. If a reagent is absent, that is not evidence against it.</li><li>No peer-reviewed article full text was read. Independent evidence comes from NordiQC EQA reports and registry records.</li><li>EQA pass rates reflect lab protocols and platforms as much as the reagent itself.</li><li>Prices, stock and regional availability were not checked.</li></ul>`;
+  s += `<h2>7 · Execution log</h2><details><summary>Show the raw log of the evidence scoring run</summary><pre>${h(d.trace.map(t=>JSON.stringify(t)).join("\n"))}</pre></details>`;
+  s += `<p><button class="btn ghost" id="dl">Download this view as Markdown</button></p>`;
+  setTimeout(()=>{const b=$("#dl"); if(b) b.onclick=()=>download("audit");},0);
+  return s;
+}
+
+function download(kind){
+  const blob = new Blob([LAST.markdown[kind]],{type:"text/markdown"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `abtriage_${kind}.md`; a.click(); URL.revokeObjectURL(a.href);
+}
+
+function leadsBlock(d){
+  let s = "";
+  if(d.live_status==="unavailable") s += `<h2>Recent literature leads</h2><p class="small">Couldn't be checked: Europe PMC and the Human Protein Atlas weren't reachable. The app tries again in a few minutes.</p>`;
+  if(d.leads?.length){ s += `<h2>Recent literature leads <span class="small">(unreviewed, metadata only, never used for ranking)</span></h2>${d.leads.map(l=>`<div class="src"><span class="acc public_metadata">LEAD</span><div>${l.quarantined?'<b style="color:var(--bad)">QUARANTINED</b> ':''}<a href="${h(l.url)}" target="_blank" rel="noopener noreferrer">${h(l.title)}</a><div class="small">${h(l.connector)} · ${h(l.note)}</div></div></div>`).join("")}`; }
+  return s;
+}
+function footer(d){
+  return `<div class="foot">Generated ${h(d.generated_at)} · <a href="#" id="dlpi">Download PI summary (.md)</a></div>`;
+}
+document.addEventListener("click",e=>{ if(e.target.id==="dlpi"){ e.preventDefault(); download("pi"); } });
+
+function showInTrail(sid){
+  const rep = $("#thread details.report"); if(rep && !rep.open){ rep.open = true; REPORT_OPEN = true; }
+  const el = document.querySelector(`#thread [data-src="${CSS.escape(sid)}"]`); if(!el) return;
+  if(el.tagName==="DETAILS") el.open = true;
+  el.scrollIntoView({behavior:"smooth", block:"center"});
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+}
+function openSource(ref){
+  const [sid,cid] = ref.split(":"); const s = LAST.source_records[sid]; if(!s) return;
+  $("#drawer").innerHTML = `<button class="btn ghost x" onclick="document.getElementById('drawer').classList.remove('open')">Close ✕</button>
+    <span class="acc ${s.access_level}">${ACC[s.access_level]}</span><h4>${h(s.title)}</h4>
+    <div class="small">${h(s.publisher)} · ${h(s.kind.replaceAll("_"," "))} · accessed ${h(s.accessed_on)}</div>
+    <p><a href="${h(s.url)}" target="_blank" rel="noopener noreferrer">Open source ↗</a></p><p class="small">${h(s.license_note)}</p>
+    ${Object.entries(s.claims).map(([k,c])=>`<div class="claim ${k===cid?'hl':''}"><b>Statement ${h(k.replace(/^C/,""))}</b> <span class="small">${h(c.about)}</span><br>${c.quarantined?`<b style="color:var(--bad)">QUARANTINED</b>: ${h(c.quarantine_reason)}. Text withheld and not used.`:h(c.text)}${c.quote&&!c.quarantined?`<blockquote>“${h(c.quote)}”${c.verbatim?"":" <i>(from page summary, not verbatim)</i>"}</blockquote>`:""}</div>`).join("")}`;
+  $("#drawer").classList.add("open");
+}
+init();
+const setHdr=()=>document.documentElement.style.setProperty('--hdr',document.querySelector('header').offsetHeight+'px');addEventListener('resize',setHdr);setHdr();
+</script>
+</body>
+</html>

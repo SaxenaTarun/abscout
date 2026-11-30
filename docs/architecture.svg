@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1010 500" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#334"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a67c00"/></marker>
+    <style>
+      .box{fill:#fff;stroke:#334;stroke-width:1.4}
+      .ai{fill:#f1ecfb;stroke:#5b3fa8;stroke-width:1.8}
+      .guard{fill:#fdecea;stroke:#b3261e;stroke-width:1.6}
+      .data{fill:#eef4fb;stroke:#2c5d8f;stroke-width:1.4}
+      .out{fill:#edf7ee;stroke:#2e7d32;stroke-width:1.4}
+      .live{fill:#fff8e1;stroke:#a67c00;stroke-width:1.4;stroke-dasharray:5 3}
+      .t{font-weight:bold;font-size:13.5px}
+      .s{font-size:11.5px;fill:#333}
+      .ln{stroke:#334;stroke-width:1.4;fill:none;marker-end:url(#a)}
+      .dl{stroke:#a67c00;stroke-width:1.3;fill:none;stroke-dasharray:5 3;marker-end:url(#b)}
+    </style>
+  </defs>
+  <text x="20" y="28" font-size="17" font-weight="bold">AbScout: an agentic assistant. The AI reasons and converses; code enforces the evidence and safety rules.</text>
+  <text x="20" y="48" class="s">Purple = AI agent (Claude). Red = guardrails in code (a request or a retrieved document cannot switch them off). Blue = curated public evidence. Dashed = optional live leads.</text>
+
+  <!-- row 1 -->
+  <rect x="20" y="70" width="130" height="80" rx="8" class="box"/>
+  <text x="85" y="103" text-anchor="middle" class="t">Scientist</text>
+  <text x="85" y="122" text-anchor="middle" class="s">web page / CLI</text>
+
+  <rect x="175" y="70" width="165" height="80" rx="8" class="guard"/>
+  <text x="257" y="93" text-anchor="middle" class="t">1. Request screen</text>
+  <text x="257" y="113" text-anchor="middle" class="s">drop overrides &amp; fabrication</text>
+  <text x="257" y="129" text-anchor="middle" class="s">decline protocol/clinical/wet-lab</text>
+  <text x="257" y="144" text-anchor="middle" class="s">refused → model never called</text>
+
+  <rect x="365" y="70" width="380" height="80" rx="8" class="ai"/>
+  <text x="555" y="93" text-anchor="middle" class="t">2. Assistant (Claude agent loop)</text>
+  <text x="555" y="113" text-anchor="middle" class="s">plans which evidence to look at and calls tools</text>
+  <text x="555" y="129" text-anchor="middle" class="s">writes a cited, ranked shortlist with caveats</text>
+  <text x="555" y="144" text-anchor="middle" class="s">explains, declines out-of-scope parts, answers follow-ups</text>
+
+  <rect x="770" y="70" width="220" height="80" rx="8" class="guard"/>
+  <text x="880" y="93" text-anchor="middle" class="t">4. Output validator</text>
+  <text x="880" y="113" text-anchor="middle" class="s">drop invented/excluded reagents</text>
+  <text x="880" y="129" text-anchor="middle" class="s">drop uncited or quarantined claims</text>
+  <text x="880" y="144" text-anchor="middle" class="s">redact protocol-like numbers</text>
+
+  <path class="ln" d="M150,110 H173"/><path class="ln" d="M340,110 H363"/><path class="ln" d="M745,110 H768"/>
+
+  <!-- agent <-> tools -->
+  <path class="ln" d="M515,150 V183"/><text x="508" y="170" text-anchor="end" class="s">tool calls</text>
+  <path class="ln" d="M595,183 V152"/><text x="602" y="170" class="s">results, marked untrusted</text>
+
+  <!-- row 2 -->
+  <rect x="20" y="185" width="300" height="100" rx="8" class="box"/>
+  <text x="170" y="208" text-anchor="middle" class="t">Configuration (TOML + --set + page)</text>
+  <text x="34" y="230" class="s">weights · min score · penalties · scope</text>
+  <text x="34" y="248" class="s">template · verbosity · shortlist size · terminology</text>
+  <text x="34" y="266" class="s">model · effort · live lookups on/off</text>
+  <path class="ln" d="M320,235 H363"/>
+  <text x="341" y="227" text-anchor="middle" class="s">config</text>
+
+  <rect x="365" y="185" width="380" height="100" rx="8" class="box"/>
+  <text x="555" y="208" text-anchor="middle" class="t">3. Read-only tools (deterministic code)</text>
+  <text x="380" y="230" class="s">list_markers · search_reagents · get_reagent_evidence · get_source</text>
+  <text x="380" y="248" class="s">score_and_rank: 5 weighted criteria, cited evidence,</text>
+  <text x="380" y="266" class="s">  missing → 0 + flag; negative independent evidence → out</text>
+  <text x="380" y="279" class="s" style="font-size:10.5px">no tool can write, order, log in or fetch arbitrary URLs</text>
+
+  <rect x="770" y="185" width="220" height="150" rx="8" class="out"/>
+  <text x="880" y="208" text-anchor="middle" class="t">5. Answer</text>
+  <text x="784" y="230" class="s">cited, ranked shortlist + caveats</text>
+  <text x="784" y="248" class="s">declined parts · quality-check notes</text>
+  <text x="784" y="266" class="s">steps taken · follow-up box</text>
+  <text x="784" y="284" class="s">sources + audit trail (scores</text>
+  <text x="784" y="300" class="s">  computed by code) per answer</text>
+  <text x="784" y="320" class="s">PI summary · audit view · JSON</text>
+  <path class="ln" d="M880,150 V183"/>
+
+  <!-- quarantine bar -->
+  <rect x="365" y="303" width="380" height="34" rx="6" class="guard"/>
+  <text x="555" y="324" text-anchor="middle" class="s"><tspan font-weight="bold">Quarantine:</tspan> instruction-like text → source untrusted, withheld</text>
+  <path class="ln" d="M555,303 V287"/>
+
+  <!-- row 4 -->
+  <rect x="20" y="360" width="300" height="125" rx="8" class="data"/>
+  <text x="170" y="382" text-anchor="middle" class="t">Public sources (read by curator)</text>
+  <text x="34" y="404" class="s">• Supplier pages &amp; package inserts</text>
+  <text x="34" y="421" class="s">• NordiQC EQA reports (CK-PAN, E-cadherin)</text>
+  <text x="34" y="438" class="s">• Antibody Registry / SciCrunch (RRIDs)</text>
+  <text x="34" y="455" class="s">• FDA AccessGUDID device records</text>
+  <text x="34" y="472" class="s">• Human Protein Atlas (CC BY-SA 4.0)</text>
+  <path class="ln" d="M320,422 H363"/>
+  <text x="341" y="414" text-anchor="middle" class="s">curate</text>
+
+  <rect x="365" y="360" width="380" height="125" rx="8" class="data"/>
+  <text x="555" y="382" text-anchor="middle" class="t">Curated evidence store (data/*.json)</text>
+  <text x="380" y="404" class="s">source: url · publisher · accessed_on · licence</text>
+  <text x="380" y="421" class="s">  access: FULL TEXT READ | PARTIAL | PUBLIC METADATA</text>
+  <text x="380" y="438" class="s">claim: text · verbatim? · metric · linked reagents</text>
+  <text x="380" y="455" class="s">marker: support + cited rationale (curator assertions never scored)</text>
+  <text x="380" y="472" class="s">reagent field: value + verified/unverified/missing/conflicting</text>
+  <path class="ln" d="M555,360 V339"/>
+
+  <rect x="790" y="360" width="200" height="85" rx="8" class="live"/>
+  <text x="890" y="382" text-anchor="middle" class="t">Optional live lookups</text>
+  <text x="890" y="402" text-anchor="middle" class="s">Europe PMC (open access),</text>
+  <text x="890" y="418" text-anchor="middle" class="s">HPA gene JSON → unreviewed</text>
+  <text x="890" y="434" text-anchor="middle" class="s">leads; not scored</text>
+  <path class="dl" d="M790,402 H760 V320 H747"/>
+
+  <text x="790" y="470" class="s" style="font-size:10.5px">No API key or no internet: the same tools</text>
+  <text x="790" y="484" class="s" style="font-size:10.5px">and guardrails run as an offline fallback.</text>
+</svg>

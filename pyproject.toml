@@ -1,0 +1,28 @@
+[project]
+name = "abtriage"
+version = "0.1.0"
+description = "Traceable, guard-railed triage of commercial antibody reagents from public evidence"
+requires-python = ">=3.9"
+dependencies = []  # core runs on the standard library only
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+agent = ["anthropic>=2.0; python_version>='3.10'"]
+
+[project.scripts]
+abtriage = "abtriage.cli:main"
+abtriage-web = "abtriage.web:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+abtriage = ["static/*.html"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
