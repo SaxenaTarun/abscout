@@ -2,6 +2,7 @@
 name = "abtriage"
 version = "0.1.0"
 description = "Traceable, guard-railed triage of commercial antibody reagents from public evidence"
+license = { text = "MIT" }
 requires-python = ">=3.9"
 dependencies = []  # core runs on the standard library only
 

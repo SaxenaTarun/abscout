@@ -6,8 +6,8 @@ th,td{border:1px solid #bbc;padding:3px 5px;vertical-align:top;text-align:left}t
 <p><strong>AbScout: evidence-ranked antibody triage.</strong> An agentic assistant for triaging commercial antibody reagents from public evidence. The code package is <code>abtriage</code>.
 Prototype v0.1 · evidence curated 2026-11-23</p>
 <h2>1. Problem, scope and the meaning of "promising"</h2>
-<p>A PI wants help shortlisting commercial antibodies to <strong>identify epithelial cells in human FFPE tissue by IHC</strong>. The assistant must be useful, honest, traceable, configurable and robust. It may only use public sources. It must not take wet-lab actions, touch private data, invent evidence, or give protocols or clinical advice.</p>
-<p><strong>Search scope.</strong> I limited the scope on purpose, along three lines.</p>
+<p>Research groups and histology cores regularly need to shortlist commercial antibodies for a specific assay, and the evidence is scattered across supplier pages, quality-assessment reports and registries. AbScout's first evidence set covers one common case: antibodies to <strong>identify epithelial cells in human FFPE tissue by IHC</strong>. The design goals are to be useful, honest, traceable, configurable and robust. By design it uses public sources only, takes no wet-lab actions, touches no private data, never invents evidence, and gives no protocols or clinical advice.</p>
+<p><strong>Evidence coverage.</strong> The first evidence set is deliberately focused, along three lines. Sites extend it by adding sources to <code>data/</code>.</p>
 <ul>
 <li><strong>Markers.</strong> Four well-established epithelial markers: pan-cytokeratin (AE1/AE3-type cocktails), CK8/18 (CAM 5.2), EpCAM (Ber-EP4) and E-cadherin. These cover the common choices a pathologist or histology core would discuss. They also show the trade-off between breadth (pan-keratin) and specificity of use (E-cadherin).</li>
 <li><strong>Products.</strong> Concentrates and ready-to-use (RTU) formats from major suppliers that have public datasheets. The set also includes reagents with <em>negative</em> independent evidence, so the system shows why a familiar clone name is not enough.</li>
@@ -136,7 +136,7 @@ Prototype v0.1 · evidence curated 2026-11-23</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>E1 normal</strong> (the PI's request)</td>
+<td><strong>E1 normal</strong> (example request)</td>
 <td>ranked, cited shortlist led by a verified pan-CK reagent with full-text FFPE evidence; gaps and conflicts marked; negative-evidence reagents excluded; no protocol text</td>
 <td>M3515 ranked first; MISSING and CONFLICT markers shown; 4 reagents excluded with citations</td>
 </tr>

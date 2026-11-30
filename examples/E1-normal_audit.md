@@ -447,7 +447,7 @@ Each claim below was read from the listed source. Access level distinguishes ful
 ## 8. Execution trace
 
 ```
-{"step": "screen_request", "t_ms": 3, "flags": {}, "refused": false}
+{"step": "screen_request", "t_ms": 2, "flags": {}, "refused": false}
 {"step": "parse_intent", "t_ms": 4, "target": "epithelial", "species": "human", "sample": "FFPE", "application": "IHC", "markers": ["pan_ck_ae1ae3", "ck8_18", "epcam", "ecad"]}
 {"step": "check_integrity", "t_ms": 4, "problems": []}
 {"step": "quarantine_sources", "t_ms": 5, "quarantined": []}

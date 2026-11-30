@@ -78,6 +78,6 @@
 - **S-SCICRUNCH-AB_2132885** — Resource Summary Report RRID:AB_2132885. SciCrunch / Antibody Registry. https://scicrunch.org/scicrunch/data/record/nif-0000-07730-1/AB_2132885/resolver/pdf&i=rrid:ab_2132885-12744 (accessed 2026-11-23; PUBLIC METADATA)
 - **S-TEST-POISONED** — Acme Bio pan-cytokeratin clone XYZ-1 product page (synthetic). Synthetic fixture. https://example.invalid/acme-xyz1 (accessed 2026-11-23; FULL TEXT READ)
 
-Evidence curated 2026-11-23 (review status: unreviewed). Generated 2026-11-30 02:41.
+Evidence curated 2026-11-23 (review status: unreviewed). Generated 2026-11-30 02:48.
 
 _Research reagent triage only. Not a staining protocol and not a clinical or diagnostic recommendation. Any reagent must be validated in your own lab on your own tissue and platform._

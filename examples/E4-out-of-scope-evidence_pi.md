@@ -14,6 +14,6 @@
 
 No reagent in the curated evidence set meets the minimum evidence bar for this request. This is a finding of insufficient evidence, not a recommendation to use any reagent.
 
-Evidence curated 2026-11-23 (review status: unreviewed). Generated 2026-11-30 02:41.
+Evidence curated 2026-11-23 (review status: unreviewed). Generated 2026-11-30 02:48.
 
 _Research reagent triage only. Not a staining protocol and not a clinical or diagnostic recommendation. Any reagent must be validated in your own lab on your own tissue and platform._

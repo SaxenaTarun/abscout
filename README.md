@@ -4,11 +4,15 @@
 
 ![AbScout answer with PI summary and audit view tabs](docs/screenshots/answer_pi_summary.png)
 
-It was built for this request:
+### Current evidence coverage
+
+The bundled evidence set covers **antibodies to identify epithelial cells in human FFPE tissue by IHC** (pan-cytokeratin, CK8/18, EpCAM and E-cadherin). A typical request:
 
 > Find promising commercial antibody reagents for identifying epithelial cells in human FFPE tissue by immunohistochemistry. Prefer well-supported markers, application-specific evidence, and readily obtainable reagents. Return a ranked shortlist with caveats.
 
-## For reviewers
+Requests outside that coverage (other cell types, species or assays) get an honest *insufficient evidence* answer rather than a guess. Sites extend coverage by adding sources, markers and reagents to `data/` (see [Updating the evidence](#updating-the-evidence-deployment-engineer--curator)).
+
+## At a glance
 
 | | |
 |---|---|
@@ -163,6 +167,7 @@ A field must never have a value without a source. The unit tests fail if it does
 config/            default.toml, example site override
 data/              sources.json, markers.json, reagents.json, fixtures/ (synthetic injection test)
 app.py             one-command launcher for the local web page
+LICENSE            MIT
 src/abtriage/      agent.py (plan + trace), agent_llm.py (Claude tool-use agent), guardrails.py, scoring.py, store.py, render.py, cli.py, web.py, static/index.html, connectors/
 eval/              cases.json, run_eval.py, results.md
 tests/             unit tests (24; use a scripted stand-in model, no network or API key)
@@ -177,3 +182,11 @@ examples/          generated PI and audit outputs for each evaluation case
 - **Independent validation** comes from NordiQC assessment reports and registry records. No paywalled article full text is read. NordiQC pass rates reflect lab protocols and platforms as well as the reagent.
 - **Not checked:** prices, stock and lead times.
 - The output is a ranked, cited starting point for your own validation. It is not a staining protocol or a clinical recommendation.
+
+## Data and licensing
+
+The code is released under the [MIT License](LICENSE).
+
+The evidence in `data/` is a set of citations to public sources, not copies of them. Quotes from supplier pages and package inserts are brief and used only to identify a product and the claim being cited; the documents remain the property of their suppliers. NordiQC assessment reports are credited to NordiQC and linked, not redistributed. Human Protein Atlas data is credited under its CC BY-SA 4.0 licence. Each source record in `data/sources.json` keeps its URL, access date and a licence note. If you are a rights holder and want a quote changed or removed, please open an issue.
+
+AbScout is a research tool. It does not give staining protocols or clinical or diagnostic advice.
