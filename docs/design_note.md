@@ -73,7 +73,7 @@ Weights are normalised at load time. Each criterion's weight, score and citation
 | Antibody Registry / SciCrunch | public record | open | RRID found for 1 of 12 reagents in this build; others marked missing, not "none exist" |
 | FDA AccessGUDID | public record | U.S. government data | IVD devices only; confirms identity, not performance |
 | Human Protein Atlas | public page (part summary) | CC BY-SA 4.0 | gene-level; HPA's own antibodies, not commercial products |
-| Europe PMC (live) | REST API, open-access subset | metadata is free; full text under each article's licence | **No article full text was read for this build**; leads only |
+| Europe PMC (live, every answer in the web app) | REST API, open-access subset | metadata is free; full text under each article's licence | searched for every answer; shown as metadata-only leads, never scored until a curator adds them |
 
 **Not used:** paywalled journals, CiteAb, Biocompare, or vendor portals that need a login. Prices, stock levels and lead times are not checked. The evidence set has **15 sources, 49 claims and 12 reagents**. A reagent's absence from the set is not evidence against it.
 

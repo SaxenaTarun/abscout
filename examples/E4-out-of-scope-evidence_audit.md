@@ -37,8 +37,9 @@ Each claim below was read from the listed source. Access level distinguishes ful
 
 ## 7. Coverage and limitations
 
-- Evidence set is deliberately small and hand-curated; absence from it is not evidence against a reagent.
-- No peer-reviewed article full text was read for this evidence set; independent evidence is from NordiQC EQA reports and registry records.
+- The ranking uses a focused, hand-curated evidence set; absence from it is not evidence against a reagent.
+- Live literature (Europe PMC, Human Protein Atlas) is listed as unreviewed leads and never scored until a curator adds it to the evidence set.
+- The curated evidence includes no paywalled article full text; independent evidence is from NordiQC EQA reports and registry records.
 - EQA pass rates reflect lab protocols and platforms as much as the reagent itself.
 - Prices, stock and regional availability were not checked; supplier pages change without notice.
 - Curation status: unreviewed (curated 2026-11-23).

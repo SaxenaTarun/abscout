@@ -79,6 +79,6 @@
 - **S-ROCHE-CAM52** — anti-Cytokeratin (CAM 5.2) Mouse Monoclonal Primary Antibody (RTD000665). Roche Diagnostics (supplier, AU site). https://diagnostics.roche.com/au/en/products/lab/cytokeratin-cam-5-2-rtd000665.html (accessed 2026-11-23; FULL TEXT READ)
 - **S-SCICRUNCH-AB_2132885** — Resource Summary Report RRID:AB_2132885. SciCrunch / Antibody Registry. https://scicrunch.org/scicrunch/data/record/nif-0000-07730-1/AB_2132885/resolver/pdf&i=rrid:ab_2132885-12744 (accessed 2026-11-23; PUBLIC METADATA)
 
-Evidence curated 2026-11-23 (review status: unreviewed). Generated 2026-11-30 02:29.
+Evidence curated 2026-11-23 (review status: unreviewed). Generated 2026-11-30 02:41.
 
 _Research reagent triage only. Not a staining protocol and not a clinical or diagnostic recommendation. Any reagent must be validated in your own lab on your own tissue and platform._
