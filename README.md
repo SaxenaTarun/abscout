@@ -86,7 +86,7 @@ If the `anthropic` package or the API key is missing, or the API can't be reache
 
 ```bash
 # Python 3.9 or newer. No third-party packages needed.
-git clone <this repo> && cd antibody-triage
+git clone <this repo> && cd abscout
 python -m pip install -e .          # optional; or: export PYTHONPATH=src
 
 abtriage                             # runs the example request, prints the PI summary
@@ -177,7 +177,7 @@ examples/          generated PI and audit outputs for each evaluation case
 
 ## Scope and limits
 
-- **Curated evidence, ranked by code.** The ranking uses a deliberately focused evidence set: 12 reagents across 4 epithelial markers, built from 15 public sources (49 cited claims) and curated on 2026-11-23. It was curated with AI-assisted reading and is marked *unreviewed* until a scientist signs it off. If a reagent is absent, that is not evidence against it.
+- **Curated evidence, ranked by code.** The ranking uses a deliberately focused evidence set: 12 reagents across 4 epithelial markers, built from 15 public sources (48 cited claims) and curated on 2026-11-23. It was curated with AI-assisted reading and is marked *unreviewed* until a scientist signs it off. If a reagent is absent, that is not evidence against it.
 - **Live literature on every answer.** For each request the web app also searches Europe PMC and the Human Protein Atlas, and lists what it finds as **unreviewed leads** with links. Leads are never scored: a lead becomes evidence only after a curator reads it and adds it to `data/`, so an unreviewed or tampered record can't move the ranking. If those sites can't be reached, the answer says so and uses the curated evidence. (On the command line, add `--live`.)
 - **Independent validation** comes from NordiQC assessment reports and registry records. No paywalled article full text is read. NordiQC pass rates reflect lab protocols and platforms as well as the reagent.
 - **Not checked:** prices, stock and lead times.
