@@ -1,4 +1,3 @@
-"""python -m abscout  (same as the `abscout` command)."""
-from abtriage.cli import main
+from abscout.cli import main
 
 raise SystemExit(main())

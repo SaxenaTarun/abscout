@@ -1,7 +1,7 @@
 """Human Protein Atlas gene JSON (public, CC BY-SA 4.0). Returns gene-level metadata as a lead."""
 from __future__ import annotations
 
-from abtriage.connectors.base import fetch_json, make_lead
+from abscout.connectors.base import fetch_json, make_lead
 
 ENSG = {"KRT8": "ENSG00000170421", "KRT18": "ENSG00000111057", "EPCAM": "ENSG00000119888", "CDH1": "ENSG00000039068"}
 

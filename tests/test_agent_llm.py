@@ -10,9 +10,9 @@ import unittest
 from pathlib import Path
 from types import SimpleNamespace as NS
 
-from abtriage import agent_llm
-from abtriage.config import load_config
-from abtriage.store import EvidenceStore
+from abscout import agent_llm
+from abscout.config import load_config
+from abscout.store import EvidenceStore
 
 ROOT = Path(__file__).resolve().parents[1]
 REQ = "Find antibodies for epithelial cells in human FFPE tissue by IHC."

@@ -4,4 +4,4 @@ Live results are returned as *leads* (public metadata only). They are never merg
 the scored evidence automatically: a curator must review a lead and add it to data/ first.
 This keeps every scored claim traceable to a document someone actually read.
 """
-from abtriage.connectors.base import Lead, fetch_json  # noqa: F401
+from abscout.connectors.base import Lead, fetch_json  # noqa: F401

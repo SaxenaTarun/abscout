@@ -5,7 +5,7 @@ import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from abtriage.config import PKG_ROOT
+from abscout.config import PKG_ROOT
 
 DATA_DIR = PKG_ROOT / "data"
 

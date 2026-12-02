@@ -1,6 +1,3 @@
-"""AbScout: evidence-ranked antibody triage.
+"""abscout: traceable, guard-railed triage of commercial antibody reagents."""
 
-User-facing command and module name. The implementation lives in the internal package
-`abtriage`; this package only re-exports its entry points.
-"""
-from abtriage import __doc__ as _impl_doc  # noqa: F401
+__version__ = "0.1.0"

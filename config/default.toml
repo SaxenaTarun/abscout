@@ -47,7 +47,7 @@ ecad = { lab = "E-cadherin", gene = "CDH1" }
 [live]
 enabled = false                # live public lookups are opt-in (--live)
 timeout_seconds = 10
-cache_dir = ".cache/abtriage"
+cache_dir = ".cache/abscout"
 user_agent = "abscout/0.1 (research reagent triage; contact: site-admin)"
 europepmc = true
 hpa = true

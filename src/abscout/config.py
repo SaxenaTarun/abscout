@@ -14,7 +14,7 @@ except ModuleNotFoundError:  # Python 3.9/3.10 (e.g. macOS system Python): small
 
 
 def _mini_toml(text: str) -> dict:
-    """Parse the simple TOML subset used by abtriage configs (tables, scalars, string arrays,
+    """Parse the simple TOML subset used by abscout configs (tables, scalars, string arrays,
     one-line inline tables). Used only when tomllib is unavailable."""
     def val(v: str):
         v = v.strip()

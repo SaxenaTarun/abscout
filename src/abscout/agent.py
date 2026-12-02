@@ -14,9 +14,9 @@ import re
 import time
 from dataclasses import dataclass, field
 
-from abtriage import guardrails
-from abtriage.scoring import ScoredReagent, rank
-from abtriage.store import EvidenceStore
+from abscout import guardrails
+from abscout.scoring import ScoredReagent, rank
+from abscout.store import EvidenceStore
 
 
 @dataclass
@@ -127,7 +127,7 @@ def run(request: str, cfg: dict, store: EvidenceStore | None = None, live: bool 
 
 
 def _live_lookups(store, cfg, intent, log):
-    from abtriage.connectors import europepmc, hpa
+    from abscout.connectors import europepmc, hpa
     leads = []
     for mid in intent.markers:
         m = store.markers[mid]

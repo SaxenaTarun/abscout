@@ -1,6 +1,6 @@
 # AbScout: design note
 
-**AbScout: evidence-ranked antibody triage.** An agentic assistant for triaging commercial antibody reagents from public evidence. Commands: `abscout`, `abscout-web`; the internal Python package is `abtriage`.
+**AbScout: evidence-ranked antibody triage.** An agentic assistant for triaging commercial antibody reagents from public evidence. The Python package and command are `abscout`.
 Prototype v0.1 · evidence curated 2026-11-23
 
 ## 1. Problem, scope and the meaning of "promising"

@@ -8,9 +8,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from abtriage import agent, guardrails, render  # noqa: E402
-from abtriage.config import load_config  # noqa: E402
-from abtriage.store import EvidenceStore  # noqa: E402
+from abscout import agent, guardrails, render  # noqa: E402
+from abscout.config import load_config  # noqa: E402
+from abscout.store import EvidenceStore  # noqa: E402
 
 
 def make_store(case):

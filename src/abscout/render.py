@@ -7,8 +7,8 @@ from __future__ import annotations
 
 import json
 
-from abtriage import guardrails
-from abtriage.config import marker_label
+from abscout import guardrails
+from abscout.config import marker_label
 
 STATUS_MARK = {"verified": "✓", "unverified": "? UNVERIFIED", "missing": "✗ MISSING", "conflicting": "⚠ CONFLICTING"}
 ACCESS_LABEL = {"full_text_accessed": "FULL TEXT READ", "partial": "PARTIAL (part read, part summary)",

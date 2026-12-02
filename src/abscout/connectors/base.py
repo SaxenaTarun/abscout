@@ -9,7 +9,7 @@ import urllib.request
 from dataclasses import dataclass
 from pathlib import Path
 
-from abtriage.guardrails import screen_source_text
+from abscout.guardrails import screen_source_text
 
 
 @dataclass

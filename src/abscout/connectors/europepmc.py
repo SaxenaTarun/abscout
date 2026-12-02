@@ -6,7 +6,7 @@ connector never downloads full text; it reports whether an OA full text exists.
 """
 from __future__ import annotations
 
-from abtriage.connectors.base import fetch_json, make_lead, q
+from abscout.connectors.base import fetch_json, make_lead, q
 
 API = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 

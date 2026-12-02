@@ -21,9 +21,9 @@ import re
 import time
 from typing import Any
 
-from abtriage import guardrails
-from abtriage.config import marker_label
-from abtriage.scoring import rank, score_reagent
+from abscout import guardrails
+from abscout.config import marker_label
+from abscout.scoring import rank, score_reagent
 
 DEFAULT_MODEL = "claude-opus-5-5"
 MAX_TURNS = 12
@@ -185,7 +185,7 @@ class ToolBox:
     def search_literature(self, args):
         if not self.cfg["live"]["enabled"]:
             return {"error": "live lookups are disabled by the site configuration"}
-        from abtriage.connectors import europepmc
+        from abscout.connectors import europepmc
         try:
             leads = europepmc.search(str(args.get("query", ""))[:200], self.cfg)
         except Exception as exc:
@@ -325,7 +325,7 @@ def run_agent(request: str, cfg: dict, store, *, history: list | None = None, cl
                 "shortlist": [], "declined_parts": screen.notices, "validation": [], "messages": history or []}
 
     quarantined = guardrails.quarantine_store(store)
-    from abtriage.agent import parse_intent
+    from abscout.agent import parse_intent
     intent = parse_intent(screen.cleaned or request, store, cfg)
     toolbox = ToolBox(store, cfg, intent.markers)
     trace.append({"step": "prepare", "markers": toolbox.markers, "quarantined": quarantined})

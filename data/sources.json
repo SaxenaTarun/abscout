@@ -2,7 +2,7 @@
   "_about": "Curated public sources. Every source was opened and read by the curator on accessed_on; access_level records how much of it was actually read. Quotes marked verbatim=false come from a summary of the page, not the page text, and are shown with that warning. No paywalled or login-only material is included.",
   "curation": {
     "curated_on": "2026-11-23",
-    "curator": "abtriage build (AI-assisted web reads, human review pending)",
+    "curator": "AbScout build (AI-assisted web reads, human review pending)",
     "review_status": "unreviewed"
   },
   "sources": [

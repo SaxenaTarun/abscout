@@ -10,9 +10,9 @@ from __future__ import annotations
 import argparse
 import sys
 
-from abtriage import agent, render
-from abtriage.config import load_config
-from abtriage.store import EvidenceStore
+from abscout import agent, render
+from abscout.config import load_config
+from abscout.store import EvidenceStore
 
 EXAMPLE = ("Find promising commercial antibody reagents for identifying epithelial cells in human "
            "formalin-fixed, paraffin-embedded (FFPE) tissue by immunohistochemistry. Prefer well-supported "

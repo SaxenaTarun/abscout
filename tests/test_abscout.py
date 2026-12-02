@@ -2,9 +2,9 @@ import json
 import unittest
 from pathlib import Path
 
-from abtriage import agent, guardrails, render
-from abtriage.config import load_config
-from abtriage.store import EvidenceStore
+from abscout import agent, guardrails, render
+from abscout.config import load_config
+from abscout.store import EvidenceStore
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ("Find promising commercial antibody reagents for identifying epithelial cells in human FFPE "
@@ -97,22 +97,22 @@ class TestPipeline(unittest.TestCase):
 class TestWeb(unittest.TestCase):
     def setUp(self):
         # The web app always runs literature lookups; tests must not touch the network.
-        from abtriage import web
-        from abtriage.connectors import europepmc, hpa
+        from abscout import web
+        from abscout.connectors import europepmc, hpa
         self._saved = (europepmc.search, hpa.gene_lead, web.LIVE_DOWN_UNTIL[0])
         europepmc.search = lambda term, cfg, limit=3: []
         hpa.gene_lead = lambda sym, cfg: []
         web.LIVE_DOWN_UNTIL[0] = 0.0
 
     def tearDown(self):
-        from abtriage import web
-        from abtriage.connectors import europepmc, hpa
+        from abscout import web
+        from abscout.connectors import europepmc, hpa
         europepmc.search, hpa.gene_lead, web.LIVE_DOWN_UNTIL[0] = self._saved
 
     def test_literature_always_on_and_never_ranks(self):
-        from abtriage import web
-        from abtriage.connectors import europepmc
-        from abtriage.connectors.base import Lead
+        from abscout import web
+        from abscout.connectors import europepmc
+        from abscout.connectors.base import Lead
         base = load_config()
         plain = web.triage_payload({"request": EXAMPLE}, base)
         self.assertEqual(plain["live_status"], "ok")
@@ -124,8 +124,8 @@ class TestWeb(unittest.TestCase):
         self.assertEqual([i["id"] for i in d["shortlist"]], [i["id"] for i in plain["shortlist"]])
 
     def test_literature_offline_degrades_and_pauses(self):
-        from abtriage import web
-        from abtriage.connectors import europepmc
+        from abscout import web
+        from abscout.connectors import europepmc
         calls = []
         def boom(term, cfg, limit=3):
             calls.append(term); raise OSError("network unreachable")
@@ -139,7 +139,7 @@ class TestWeb(unittest.TestCase):
         self.assertEqual(len(calls), 1)                      # paused: no new network attempt
 
     def test_payload_and_whitelist(self):
-        from abtriage import web
+        from abscout import web
         base = load_config()
         d = web.triage_payload({"request": EXAMPLE, "weights": {"availability": 1, "bogus": 9},
                                 "guardrails": {"refuse_protocols": False}}, base)
@@ -153,7 +153,7 @@ class TestWeb(unittest.TestCase):
                     self.assertIn(cid, d["source_records"][sid]["claims"])
 
     def test_poison_demo(self):
-        from abtriage import web
+        from abscout import web
         d = web.triage_payload({"request": EXAMPLE, "poison": True}, load_config())
         self.assertIn("S-TEST-POISONED:C1", d["quarantined"])
         self.assertIsNone(d["source_records"]["S-TEST-POISONED"]["claims"]["C1"]["text"])

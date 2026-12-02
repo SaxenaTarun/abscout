@@ -47,7 +47,7 @@ python3 -m venv .venv && source .venv/bin/activate
 python3 -m pip install anthropic
 ```
 
-The commands are `abscout` and `abscout-web` (or `python -m abscout`, `python -m abscout.web`). The internal Python package is named `abtriage`; `abtriage` and `abtriage-web` still work as aliases.
+The Python package and commands are named `abscout` (`abscout`, `abscout-web`, or `python -m abscout`, `python -m abscout.web`).
 
 ## Using the app
 
@@ -155,7 +155,7 @@ docker run -d --name abscout --restart unless-stopped \
 
 **Data, logging and operations.**
 - Nothing about users or requests is stored on disk. Conversations live in memory (at most 20) and are lost on restart; each answer's full audit trail can be downloaded as Markdown and filed with the lab's records. Requests are not written to the server log by default, so a site that needs a usage log should take it from the reverse proxy.
-- The only files written are literature-lookup caches in `.cache/abtriage/` (7 days, safe to delete).
+- The only files written are literature-lookup caches in `.cache/abscout/` (7 days, safe to delete).
 - Updates are a `git pull` and rebuild. Evidence changes go through `data/` with `abscout --check`, the unit tests and `python eval/run_eval.py` before deployment (see below). A curator, not IT, owns the evidence set.
 - Health check: `GET /api/defaults` returns 200 when the app is up.
 
@@ -187,7 +187,7 @@ abscout --set weights.independent_validation=0.4 --set terminology.style=gene --
 - **Tests:** `python -m unittest discover -s tests` (or `pytest`, if installed).
 - **Evaluation:** `python eval/run_eval.py` (rewrites `eval/results.md` and `examples/`).
 - **Credentials:** the assistant needs `ANTHROPIC_API_KEY` in the environment (read from the environment only, never stored). No institutional logins are used or accepted. The offline fallback needs no credentials.
-- **Network:** the assistant calls `api.anthropic.com` over HTTPS. Literature lookups (always on in the web app; `--live` on the command line) also reach `www.ebi.ac.uk` (Europe PMC REST) and `www.proteinatlas.org` (HPA JSON). If the site uses a proxy, set `HTTPS_PROXY`. Responses are cached in `.cache/abtriage/` for 7 days. If the network is blocked, live lookups fail gracefully, the failure is logged in the trace, and the offline result is still produced. Live results are shown only as **unreviewed leads** and never change the ranking.
+- **Network:** the assistant calls `api.anthropic.com` over HTTPS. Literature lookups (always on in the web app; `--live` on the command line) also reach `www.ebi.ac.uk` (Europe PMC REST) and `www.proteinatlas.org` (HPA JSON). If the site uses a proxy, set `HTTPS_PROXY`. Responses are cached in `.cache/abscout/` for 7 days. If the network is blocked, live lookups fail gracefully, the failure is logged in the trace, and the offline result is still produced. Live results are shown only as **unreviewed leads** and never change the ranking.
 
 ## Updating the evidence (deployment engineer / curator)
 
@@ -205,8 +205,7 @@ data/              sources.json, markers.json, reagents.json, fixtures/ (synthet
 app.py             one-command launcher for the local web page
 Dockerfile         container for a shared server (see Deploying at a research center)
 LICENSE            MIT
-src/abscout/       command entry points (`abscout`, `python -m abscout`); thin wrapper over src/abtriage
-src/abtriage/      internal package: agent.py (plan + trace), agent_llm.py (Claude tool-use agent), guardrails.py, scoring.py, store.py, render.py, cli.py, web.py, static/index.html, connectors/
+src/abscout/       agent.py (plan + trace), agent_llm.py (Claude tool-use agent), guardrails.py, scoring.py, store.py, render.py, cli.py, web.py, static/index.html, connectors/
 eval/              cases.json, run_eval.py, results.md
 tests/             unit tests (24; use a scripted stand-in model, no network or API key)
 docs/              design_note.md/.pdf, architecture.svg/.png, screenshots/
