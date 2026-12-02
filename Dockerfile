@@ -15,9 +15,9 @@ COPY --chown=abscout:abscout . /app
 USER abscout
 
 # Fail the build if the evidence store has a dangling citation.
-RUN python -m abtriage --check
+RUN python -m abscout --check
 
 EXPOSE 8765
 # Binds 0.0.0.0 inside the container only; the port mapping above decides who can reach it.
 # Mount a site config with: -v /path/site.toml:/app/config/site.toml:ro  and add  --config config/site.toml
-ENTRYPOINT ["python", "-m", "abtriage.web", "--host", "0.0.0.0", "--port", "8765"]
+ENTRYPOINT ["python", "-m", "abscout.web", "--host", "0.0.0.0", "--port", "8765"]

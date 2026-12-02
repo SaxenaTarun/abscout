@@ -1,6 +1,6 @@
 # AbScout: design note
 
-**AbScout: evidence-ranked antibody triage.** An agentic assistant for triaging commercial antibody reagents from public evidence. The code package is `abtriage`.
+**AbScout: evidence-ranked antibody triage.** An agentic assistant for triaging commercial antibody reagents from public evidence. Commands: `abscout`, `abscout-web`; the internal Python package is `abtriage`.
 Prototype v0.1 · evidence curated 2026-11-23
 
 ## 1. Problem, scope and the meaning of "promising"
@@ -36,7 +36,7 @@ The model is boxed in by code on both sides. **Before it**, the request screen r
 
 - **Every source** records its URL, publisher, access date, licence note and an **access level**: `FULL TEXT READ` (the whole document was read), `PARTIAL` (part read verbatim, the rest only via a summary), or `PUBLIC METADATA` (catalogue or registry fields only). Scoring discounts metadata-only and partial evidence (`metadata_only_discount`, default 0.5).
 - **Every claim** is atomic and carries a short quote where one exists, with a `verbatim` flag. Quotes taken from a summary are labelled "not verbatim".
-- **Every reagent field** (supplier, catalog, clone, RRID, regulatory status, format, target) is `{value, status, sources}`. Status is one of `verified`, `unverified`, `missing` or `conflicting`. Unit tests and `abtriage --check` enforce that no field has a value without a source and every citation resolves. **No catalog number or RRID comes from memory.** For example, the strongest EQA performer, clone BS5, is shortlisted with its catalog number shown as `✗ MISSING`, because no supplier page was read for it.
+- **Every reagent field** (supplier, catalog, clone, RRID, regulatory status, format, target) is `{value, status, sources}`. Status is one of `verified`, `unverified`, `missing` or `conflicting`. Unit tests and `abscout --check` enforce that no field has a value without a source and every citation resolves. **No catalog number or RRID comes from memory.** For example, the strongest EQA performer, clone BS5, is shortlisted with its catalog number shown as `✗ MISSING`, because no supplier page was read for it.
 - **Curator assertions** (unsourced background knowledge) are labelled and never raise a score.
 - **Conflicts are surfaced, not resolved silently.** CAM 5.2 is widely sold as a "CK8/18" antibody, but Roche's IVD listing says CK7 and CK8. Both reagents carrying it show `⚠ CONFLICTING`. The 36B5 E-cadherin clone passed NordiQC in 2018 (92%) but was "less successful" in 2025, and both results are shown.
 

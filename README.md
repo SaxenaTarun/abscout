@@ -47,7 +47,7 @@ python3 -m venv .venv && source .venv/bin/activate
 python3 -m pip install anthropic
 ```
 
-The Python package and command-line tool are named `abtriage` (for example `python -m abtriage.web`, `abtriage --check`).
+The commands are `abscout` and `abscout-web` (or `python -m abscout`, `python -m abscout.web`). The internal Python package is named `abtriage`; `abtriage` and `abtriage-web` still work as aliases.
 
 ## Using the app
 
@@ -90,15 +90,15 @@ If the `anthropic` package or the API key is missing, or the API can't be reache
 git clone <this repo> && cd abscout
 python -m pip install -e .          # optional; or: export PYTHONPATH=src
 
-abtriage                             # runs the example request, prints the PI summary
-abtriage "Find FFPE IHC antibodies for epithelial cells in human tissue" --template audit
-abtriage --template json --out result.json
+abscout                              # runs the example request, prints the PI summary
+abscout "Find FFPE IHC antibodies for epithelial cells in human tissue" --template audit
+abscout --template json --out result.json
 ```
 
 Without installing:
 
 ```bash
-PYTHONPATH=src python -m abtriage
+PYTHONPATH=src python -m abscout
 ```
 
 ### Output templates
@@ -146,7 +146,7 @@ docker run -d --name abscout --restart unless-stopped \
 ```
 
 - The image runs as a non-root user and checks the evidence store at build time (the build fails on a dangling citation).
-- Publish the port on 127.0.0.1 only, and let the institution's reverse proxy (nginx, Apache or a load balancer) provide **HTTPS and single sign-on** in front of it. AbScout has no login of its own and should not be exposed directly. Running `abtriage-web --host 0.0.0.0` without a container does the same, and prints a warning.
+- Publish the port on 127.0.0.1 only, and let the institution's reverse proxy (nginx, Apache or a load balancer) provide **HTTPS and single sign-on** in front of it. AbScout has no login of its own and should not be exposed directly. Running `abscout-web --host 0.0.0.0` without a container does the same, and prints a warning.
 - Leave out `-e ANTHROPIC_API_KEY` to run the page in offline mode. If the build machine sits behind a TLS-inspecting proxy, add the site CA to the image as you would for any Python build.
 
 **Credentials.** One secret: `ANTHROPIC_API_KEY`, ideally an organisation key held by IT, passed from the environment or the site's secret store. It is never written to disk or shown in the page. No supplier, journal or institutional logins are used or accepted.
@@ -156,7 +156,7 @@ docker run -d --name abscout --restart unless-stopped \
 **Data, logging and operations.**
 - Nothing about users or requests is stored on disk. Conversations live in memory (at most 20) and are lost on restart; each answer's full audit trail can be downloaded as Markdown and filed with the lab's records. Requests are not written to the server log by default, so a site that needs a usage log should take it from the reverse proxy.
 - The only files written are literature-lookup caches in `.cache/abtriage/` (7 days, safe to delete).
-- Updates are a `git pull` and rebuild. Evidence changes go through `data/` with `abtriage --check`, the unit tests and `python eval/run_eval.py` before deployment (see below). A curator, not IT, owns the evidence set.
+- Updates are a `git pull` and rebuild. Evidence changes go through `data/` with `abscout --check`, the unit tests and `python eval/run_eval.py` before deployment (see below). A curator, not IT, owns the evidence set.
 - Health check: `GET /api/defaults` returns 200 when the app is up.
 
 ## Configuration (site admin)
@@ -164,8 +164,8 @@ docker run -d --name abscout --restart unless-stopped \
 All behaviour comes from `config/default.toml`. To change it for a site, write a small TOML file that holds only the keys you want to change, and pass it with `--config`:
 
 ```bash
-abtriage --config config/site_example_pathology_core.toml
-abtriage --set weights.independent_validation=0.4 --set terminology.style=gene --set output.shortlist_size=3
+abscout --config config/site_example_pathology_core.toml
+abscout --set weights.independent_validation=0.4 --set terminology.style=gene --set output.shortlist_size=3
 ```
 
 | Key | Meaning |
@@ -193,7 +193,7 @@ abtriage --set weights.independent_validation=0.4 --set terminology.style=gene -
 
 1. Read the public source, then add it to `data/sources.json` with `access_level`, `accessed_on`, a licence note and atomic claims (short quotes, with `verbatim` set honestly).
 2. Link it from `data/reagents.json` / `data/markers.json` using `SOURCE_ID:CLAIM_ID`.
-3. Run `abtriage --check`, the unit tests, and `python eval/run_eval.py`.
+3. Run `abscout --check`, the unit tests, and `python eval/run_eval.py`.
 
 A field must never have a value without a source. The unit tests fail if it does.
 
@@ -205,7 +205,8 @@ data/              sources.json, markers.json, reagents.json, fixtures/ (synthet
 app.py             one-command launcher for the local web page
 Dockerfile         container for a shared server (see Deploying at a research center)
 LICENSE            MIT
-src/abtriage/      agent.py (plan + trace), agent_llm.py (Claude tool-use agent), guardrails.py, scoring.py, store.py, render.py, cli.py, web.py, static/index.html, connectors/
+src/abscout/       command entry points (`abscout`, `python -m abscout`); thin wrapper over src/abtriage
+src/abtriage/      internal package: agent.py (plan + trace), agent_llm.py (Claude tool-use agent), guardrails.py, scoring.py, store.py, render.py, cli.py, web.py, static/index.html, connectors/
 eval/              cases.json, run_eval.py, results.md
 tests/             unit tests (24; use a scripted stand-in model, no network or API key)
 docs/              design_note.md/.pdf, architecture.svg/.png, screenshots/

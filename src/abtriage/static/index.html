@@ -622,7 +622,7 @@ function audit(d){
 
 function download(kind){
   const blob = new Blob([LAST.markdown[kind]],{type:"text/markdown"});
-  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `abtriage_${kind}.md`; a.click(); URL.revokeObjectURL(a.href);
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `abscout_${kind}.md`; a.click(); URL.revokeObjectURL(a.href);
 }
 
 function leadsBlock(d){

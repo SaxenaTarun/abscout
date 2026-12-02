@@ -1,7 +1,7 @@
-"""Local web UI for abtriage. Standard library only; binds to 127.0.0.1 by default.
+"""Local web UI for AbScout. Standard library only; binds to 127.0.0.1 by default.
 
-    python -m abtriage.web            # then open http://127.0.0.1:8765
-    python -m abtriage.web --port 9000
+    python -m abscout.web             # then open http://127.0.0.1:8765
+    python -m abscout.web --port 9000
 
 Live literature lookups (Europe PMC, Human Protein Atlas) are always on in the web app; nothing
 else is sent anywhere except the public APIs listed in the README. If a lookup fails, the app
@@ -202,7 +202,7 @@ def job_status(job_id: str) -> dict | None:
 
 def make_handler(base_cfg: dict):
     class Handler(BaseHTTPRequestHandler):
-        server_version = "abtriage-local"
+        server_version = "abscout-local"
 
         def log_message(self, fmt, *args):  # keep the console quiet; requests are not logged to disk
             pass
@@ -264,7 +264,7 @@ def make_handler(base_cfg: dict):
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="abtriage-web", description="Local web UI for abtriage")
+    ap = argparse.ArgumentParser(prog="abscout-web", description="Local web UI for AbScout")
     ap.add_argument("--host", default="127.0.0.1", help="bind address (default 127.0.0.1: this computer only)")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--config", help="site TOML config")
@@ -273,7 +273,7 @@ def main(argv=None) -> int:
     cfg = load_config(a.config)
     srv = ThreadingHTTPServer((a.host, a.port), make_handler(cfg))
     url = f"http://{a.host}:{a.port}"
-    print(f"abtriage web UI running at {url}  (Ctrl+C to stop)")
+    print(f"AbScout web UI running at {url}  (Ctrl+C to stop)")
     if a.host not in ("127.0.0.1", "localhost", "::1"):
         print("WARNING: bound to a non-local address; anyone on your network can reach this page.")
     if a.open:

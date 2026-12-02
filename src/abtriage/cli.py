@@ -1,9 +1,9 @@
 """Command-line entry point.
 
-    python -m abtriage "Find promising antibodies for epithelial cells in human FFPE IHC"
-    python -m abtriage --template audit --verbosity 3 "..."
-    python -m abtriage --config config/site_example_pathology_core.toml "..."
-    python -m abtriage --set weights.availability=0.3 --set terminology.style=gene "..."
+    python -m abscout "Find promising antibodies for epithelial cells in human FFPE IHC"
+    python -m abscout --template audit --verbosity 3 "..."
+    python -m abscout --config config/site_example_pathology_core.toml "..."
+    python -m abscout --set weights.availability=0.3 --set terminology.style=gene "..."
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ EXAMPLE = ("Find promising commercial antibody reagents for identifying epitheli
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="abtriage", description="Triage commercial antibody reagents from public evidence.")
+    ap = argparse.ArgumentParser(prog="abscout", description="Triage commercial antibody reagents from public evidence.")
     ap.add_argument("request", nargs="?", help="the scientist's request (default: the example request)")
     ap.add_argument("--config", help="site TOML config to merge over config/default.toml")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE", help="override one config key")

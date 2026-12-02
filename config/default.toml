@@ -1,4 +1,4 @@
-# abtriage default configuration.
+# AbScout default configuration.
 # Site admins: copy this file, edit it, and pass it with --config. Any key you
 # omit falls back to these defaults. Scientists can override single keys on the
 # command line with --set, e.g.  --set weights.availability=0.05
@@ -48,7 +48,7 @@ ecad = { lab = "E-cadherin", gene = "CDH1" }
 enabled = false                # live public lookups are opt-in (--live)
 timeout_seconds = 10
 cache_dir = ".cache/abtriage"
-user_agent = "abtriage/0.1 (research reagent triage; contact: site-admin)"
+user_agent = "abscout/0.1 (research reagent triage; contact: site-admin)"
 europepmc = true
 hpa = true
 

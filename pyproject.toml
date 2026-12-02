@@ -1,5 +1,5 @@
 [project]
-name = "abtriage"
+name = "abscout"
 version = "0.1.0"
 description = "Traceable, guard-railed triage of commercial antibody reagents from public evidence"
 license = { text = "MIT" }
@@ -11,6 +11,9 @@ dev = ["pytest>=7"]
 agent = ["anthropic>=2.0; python_version>='3.10'"]
 
 [project.scripts]
+abscout = "abtriage.cli:main"
+abscout-web = "abtriage.web:main"
+# aliases for the internal package name
 abtriage = "abtriage.cli:main"
 abtriage-web = "abtriage.web:main"
 
