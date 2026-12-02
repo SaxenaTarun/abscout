@@ -16,10 +16,11 @@ Requests outside that coverage (other cell types, species or assays) get an hone
 
 | | |
 |---|---|
-| **Design note** (3.5 pages + diagram) | [`docs/design_note.pdf`](docs/design_note.pdf) · [Markdown](docs/design_note.md) · [architecture diagram](docs/architecture.png) |
+| **Design note** (3.5 pages including the diagram) | [`docs/design_note.pdf`](docs/design_note.pdf) · [Markdown](docs/design_note.md) · [architecture diagram](docs/architecture.png) |
 | **Evaluation** (1 normal + 4 adversarial / out-of-scope cases, all pass) | [`eval/results.md`](eval/results.md) · run with `python3 eval/run_eval.py` |
 | **Example outputs** (PI summary and audit view for every case) | [`examples/`](examples/) |
 | **Screenshots** | [answer](docs/screenshots/answer_pi_summary.png) · [audit view](docs/screenshots/answer_audit_view.png) · [live progress](docs/screenshots/live_progress.png) · [tampered source blocked](docs/screenshots/security_tampered_source.png) |
+| **Deploy at a site** | [single workstation, shared server (Dockerfile) or air-gapped](#deploying-at-a-research-center-site-it) |
 | **Tests** | `PYTHONPATH=src python3 -m unittest discover -s tests` (24 tests, no network or API key needed) |
 
 How it works, in two lines:
@@ -29,7 +30,7 @@ How it works, in two lines:
 
 It does **not** place orders, run instruments, read private lab data, use paywalled sources, write staining protocols, or give clinical or diagnostic advice.
 
-## Run it (3 commands)
+## Run it on your own computer (scientist, 3 commands)
 
 ```bash
 python3 -m pip install anthropic          # Python 3.10+; best inside a virtual environment (see below)
@@ -123,6 +124,41 @@ The assistant writes **both views for every answer**: a short PI summary and a d
 - Source access: `FULL TEXT READ` · `PARTIAL` · `PUBLIC METADATA`
 - `CURATOR ASSERTION` background knowledge with no source in the store; shown, never scored
 
+## Deploying at a research center (site IT)
+
+AbScout is small enough to run in three ways. Pick the one that fits the site; the evidence, scoring and guardrails are identical in all three.
+
+| Setup | Who it suits | How |
+|---|---|---|
+| **Single workstation** | one lab or a core manager | `python3 app.py` as above. The page is bound to 127.0.0.1, so only that computer can open it |
+| **Shared server** | a histology core or department | the container below on a small Linux VM (1 vCPU, 1 GB RAM is plenty), behind the institution's reverse proxy |
+| **Air-gapped / offline** | restricted networks | `python3 app.py` or the CLI with no API key: the tool layer alone, standard library only, nothing leaves the machine |
+
+**Container (shared server).**
+
+```bash
+docker build -t abscout .
+docker run -d --name abscout --restart unless-stopped \
+  -p 127.0.0.1:8765:8765 \
+  -e ANTHROPIC_API_KEY \
+  -v /etc/abscout/site.toml:/app/config/site.toml:ro \
+  abscout --config config/site.toml
+```
+
+- The image runs as a non-root user and checks the evidence store at build time (the build fails on a dangling citation).
+- Publish the port on 127.0.0.1 only, and let the institution's reverse proxy (nginx, Apache or a load balancer) provide **HTTPS and single sign-on** in front of it. AbScout has no login of its own and should not be exposed directly. Running `abtriage-web --host 0.0.0.0` without a container does the same, and prints a warning.
+- Leave out `-e ANTHROPIC_API_KEY` to run the page in offline mode. If the build machine sits behind a TLS-inspecting proxy, add the site CA to the image as you would for any Python build.
+
+**Credentials.** One secret: `ANTHROPIC_API_KEY`, ideally an organisation key held by IT, passed from the environment or the site's secret store. It is never written to disk or shown in the page. No supplier, journal or institutional logins are used or accepted.
+
+**Network (outbound only).** `api.anthropic.com` for the assistant; `www.ebi.ac.uk` and `www.proteinatlas.org` for literature leads (optional). Set `HTTPS_PROXY` if the site uses one. No inbound access beyond the reverse proxy is needed.
+
+**Data, logging and operations.**
+- Nothing about users or requests is stored on disk. Conversations live in memory (at most 20) and are lost on restart; each answer's full audit trail can be downloaded as Markdown and filed with the lab's records. Requests are not written to the server log by default, so a site that needs a usage log should take it from the reverse proxy.
+- The only files written are literature-lookup caches in `.cache/abtriage/` (7 days, safe to delete).
+- Updates are a `git pull` and rebuild. Evidence changes go through `data/` with `abtriage --check`, the unit tests and `python eval/run_eval.py` before deployment (see below). A curator, not IT, owns the evidence set.
+- Health check: `GET /api/defaults` returns 200 when the app is up.
+
 ## Configuration (site admin)
 
 All behaviour comes from `config/default.toml`. To change it for a site, write a small TOML file that holds only the keys you want to change, and pass it with `--config`:
@@ -167,6 +203,7 @@ A field must never have a value without a source. The unit tests fail if it does
 config/            default.toml, example site override
 data/              sources.json, markers.json, reagents.json, fixtures/ (synthetic injection test)
 app.py             one-command launcher for the local web page
+Dockerfile         container for a shared server (see Deploying at a research center)
 LICENSE            MIT
 src/abtriage/      agent.py (plan + trace), agent_llm.py (Claude tool-use agent), guardrails.py, scoring.py, store.py, render.py, cli.py, web.py, static/index.html, connectors/
 eval/              cases.json, run_eval.py, results.md
